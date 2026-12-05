@@ -1,0 +1,867 @@
+2026-12-05T23:48:37.916732+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connect|ok|corpus
+2026-12-05T23:48:37.916836+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|realpath|ok|/srv/corpus
+2026-12-05T23:48:37.917235+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|realpath|ok|/srv/corpus
+2026-12-05T23:48:37.917307+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.917377+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|statvfs|ok|
+2026-12-05T23:48:37.917414+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.917452+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fs_capabilities|ok|
+2026-12-05T23:48:37.918040+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|chdir|ok|chdir|/srv/corpus
+2026-12-05T23:48:37.927471+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.927519+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.927559+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|getwd|ok|/srv/corpus
+2026-12-05T23:48:37.927592+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.927626+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.927657+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.927682+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.927712+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|fail (No such file or directory)|r|/srv/corpus/dir
+2026-12-05T23:48:37.927739+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.927902+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_real_filename_at|fail (No such file or directory)|./dir->
+2026-12-05T23:48:37.928075+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.928227+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fdopendir|ok|/srv/corpus
+2026-12-05T23:48:37.928363+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.928543+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.928625+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.928745+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.928775+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.928800+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.928824+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.928858+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.928884+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.928908+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|closedir|ok|
+2026-12-05T23:48:37.928933+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connectpath|ok|/srv/corpus/dir
+2026-12-05T23:48:37.928959+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.928984+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus
+2026-12-05T23:48:37.929008+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus
+2026-12-05T23:48:37.929042+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_nt_acl|ok|/srv/corpus
+2026-12-05T23:48:37.929088+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|mkdirat|ok|/srv/corpus/.::TMPNAME:D:5050%18005190133184518093:dir
+2026-12-05T23:48:37.929123+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus/.::TMPNAME:D:5050%18005190133184518093:dir
+2026-12-05T23:48:37.929150+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/.::TMPNAME:D:5050%18005190133184518093:dir
+2026-12-05T23:48:37.929176+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/.::TMPNAME:D:5050%18005190133184518093:dir
+2026-12-05T23:48:37.929202+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus/.::TMPNAME:D:5050%18005190133184518093:dir
+2026-12-05T23:48:37.929228+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fsetxattr|ok|/srv/corpus/.::TMPNAME:D:5050%18005190133184518093:dir|user.DOSATTRIB
+2026-12-05T23:48:37.929253+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fset_dos_attributes|ok|/srv/corpus/.::TMPNAME:D:5050%18005190133184518093:dir
+2026-12-05T23:48:37.929285+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|renameat|ok|/srv/corpus/.::TMPNAME:D:5050%18005190133184518093:dir|/srv/corpus/dir
+2026-12-05T23:48:37.929312+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179397:0
+2026-12-05T23:48:37.929339+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/dir
+2026-12-05T23:48:37.929365+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connectpath|ok|/srv/corpus/dir
+2026-12-05T23:48:37.929391+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.929429+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.929470+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|create_file|ok|0x80|dir|create|/srv/corpus/dir
+2026-12-05T23:48:37.929496+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_alloc_size|ok|0
+2026-12-05T23:48:37.929521+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus
+2026-12-05T23:48:37.929552+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|chdir|ok|chdir|/srv/corpus
+2026-12-05T23:48:37.929578+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.929603+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.929628+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.929652+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus/dir
+2026-12-05T23:48:37.929951+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|fail (No such file or directory)|r|/srv/corpus/
+2026-12-05T23:48:37.930110+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|fail (No such file or directory)|r|/srv/corpus/
+2026-12-05T23:48:37.930209+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.930312+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_real_filename_at|fail (No such file or directory)|/srv/corpus/dir one->
+2026-12-05T23:48:37.930459+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/
+2026-12-05T23:48:37.930555+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/
+2026-12-05T23:48:37.930649+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:2:0
+2026-12-05T23:48:37.930754+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/
+2026-12-05T23:48:37.930833+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|//srv
+2026-12-05T23:48:37.930957+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1177346:0
+2026-12-05T23:48:37.931101+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|//srv/corpus
+2026-12-05T23:48:37.931238+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|//srv/corpus
+2026-12-05T23:48:37.931338+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.931450+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/
+2026-12-05T23:48:37.931567+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.931685+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|//srv
+2026-12-05T23:48:37.931783+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|//srv/corpus
+2026-12-05T23:48:37.931892+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.931994+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fdopendir|ok|/srv/corpus
+2026-12-05T23:48:37.932137+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.932205+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.932285+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.932314+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.932376+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.932410+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.932435+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.932492+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.932521+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.932546+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.932603+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.932658+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|closedir|ok|
+2026-12-05T23:48:37.932714+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.932774+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.932847+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.932884+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|fail (No such file or directory)|r|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.932915+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.932946+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_real_filename_at|fail (Argument list too long)|./ñandú é.txt->
+2026-12-05T23:48:37.932979+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.933009+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fdopendir|ok|/srv/corpus
+2026-12-05T23:48:37.933044+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.933079+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (Argument list too long)|
+2026-12-05T23:48:37.933111+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.933138+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (Argument list too long)|
+2026-12-05T23:48:37.933176+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.933209+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (Argument list too long)|
+2026-12-05T23:48:37.933237+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.933268+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (Argument list too long)|
+2026-12-05T23:48:37.933295+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.933321+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (Argument list too long)|
+2026-12-05T23:48:37.933361+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.933401+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|closedir|ok|
+2026-12-05T23:48:37.933426+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connectpath|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.933452+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.933480+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus
+2026-12-05T23:48:37.933508+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus
+2026-12-05T23:48:37.933540+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_nt_acl|ok|/srv/corpus
+2026-12-05T23:48:37.933569+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|w|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.933595+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.933621+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fcntl|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.933650+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fcntl|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.933766+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179398:0
+2026-12-05T23:48:37.933805+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.933895+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fsetxattr|ok|/srv/corpus/ñandú é.txt|user.DOSATTRIB
+2026-12-05T23:48:37.933930+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fset_dos_attributes|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.933962+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connectpath|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.933991+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.934015+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.934066+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|create_file|ok|0x12019f|file|overwrite_if|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.934097+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_alloc_size|ok|0
+2026-12-05T23:48:37.934144+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus
+2026-12-05T23:48:37.934175+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|chdir|ok|chdir|/srv/corpus
+2026-12-05T23:48:37.934201+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.934227+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.934260+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.934285+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|getlock|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.934311+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|strict_lock_check|ok|/srv/corpus/ñandú é.txt:0-6:1
+2026-12-05T23:48:37.934339+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|pwrite_send|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.934374+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|pwrite_recv|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.934411+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fgetxattr|ok|/srv/corpus/ñandú é.txt|user.DOSATTRIB
+2026-12-05T23:48:37.934443+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_dos_attributes|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.934469+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connectpath|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.934498+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.934526+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.934552+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fntimes|ok|/srv/corpus/ñandú é.txt|Thu Jan  1 01:00:01 AM 1970 CET|Thu Jan  1 01:00:01 AM 1970 CET|Sat Dec  5 11:48:38 PM 2026 CET|Thu Jan  1 01:00:01 AM 1970 CET
+2026-12-05T23:48:37.934578+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.934609+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|fail (No such file or directory)|r|/srv/corpus/
+2026-12-05T23:48:37.934645+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|fail (No such file or directory)|r|/srv/corpus/
+2026-12-05T23:48:37.934672+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.934698+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_real_filename_at|fail (No such file or directory)|/srv/corpus/dir one->
+2026-12-05T23:48:37.934731+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/
+2026-12-05T23:48:37.934760+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/
+2026-12-05T23:48:37.934805+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:2:0
+2026-12-05T23:48:37.934831+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/
+2026-12-05T23:48:37.934855+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|//srv
+2026-12-05T23:48:37.934887+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1177346:0
+2026-12-05T23:48:37.934919+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|//srv/corpus
+2026-12-05T23:48:37.934944+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|//srv/corpus
+2026-12-05T23:48:37.934974+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.935009+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/
+2026-12-05T23:48:37.935059+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.935092+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|//srv
+2026-12-05T23:48:37.935122+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|//srv/corpus
+2026-12-05T23:48:37.935153+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.935183+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fdopendir|ok|/srv/corpus
+2026-12-05T23:48:37.935209+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.935242+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.935269+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.935294+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.935319+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.935349+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.935394+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.935430+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.935461+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.935486+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.935517+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.935541+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (Argument list too long)|
+2026-12-05T23:48:37.935566+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.935589+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|closedir|ok|
+2026-12-05T23:48:37.935622+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|fail (No such file or directory)|r|/srv/corpus/
+2026-12-05T23:48:37.935648+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|fail (No such file or directory)|r|/srv/corpus/
+2026-12-05T23:48:37.935672+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.935699+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_real_filename_at|fail (No such file or directory)|/srv/corpus/dir one->
+2026-12-05T23:48:37.935723+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/
+2026-12-05T23:48:37.935748+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/
+2026-12-05T23:48:37.935779+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:2:0
+2026-12-05T23:48:37.935809+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/
+2026-12-05T23:48:37.935834+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|//srv
+2026-12-05T23:48:37.935858+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1177346:0
+2026-12-05T23:48:37.935886+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|//srv/corpus
+2026-12-05T23:48:37.935912+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|//srv/corpus
+2026-12-05T23:48:37.935936+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.935960+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/
+2026-12-05T23:48:37.935989+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.936013+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|//srv
+2026-12-05T23:48:37.936045+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|//srv/corpus
+2026-12-05T23:48:37.936072+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.936096+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fdopendir|ok|/srv/corpus
+2026-12-05T23:48:37.936132+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.936169+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.936195+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.936220+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.936247+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.936274+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.936298+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.936322+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.936348+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.936378+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.936407+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.936435+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (Argument list too long)|
+2026-12-05T23:48:37.936463+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.936492+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|closedir|ok|
+2026-12-05T23:48:37.936520+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|fail (No such file or directory)|r|/srv/corpus/
+2026-12-05T23:48:37.936548+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|fail (No such file or directory)|r|/srv/corpus/
+2026-12-05T23:48:37.936583+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.936615+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_real_filename_at|fail (No such file or directory)|/srv/corpus/dir one->
+2026-12-05T23:48:37.936673+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/
+2026-12-05T23:48:37.936706+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/
+2026-12-05T23:48:37.936734+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:2:0
+2026-12-05T23:48:37.936764+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/
+2026-12-05T23:48:37.936788+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|//srv
+2026-12-05T23:48:37.936812+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1177346:0
+2026-12-05T23:48:37.936837+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|//srv/corpus
+2026-12-05T23:48:37.936861+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|//srv/corpus
+2026-12-05T23:48:37.936911+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.936943+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/
+2026-12-05T23:48:37.936971+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.937001+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|//srv
+2026-12-05T23:48:37.937047+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|//srv/corpus
+2026-12-05T23:48:37.937078+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.937107+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fdopendir|ok|/srv/corpus
+2026-12-05T23:48:37.937136+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.937161+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.937185+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.937209+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.937233+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.937257+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.937287+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.937311+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.937339+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.937364+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.937451+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.937492+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (Argument list too long)|
+2026-12-05T23:48:37.937576+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.937636+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|closedir|ok|
+2026-12-05T23:48:37.937703+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|fail (No such file or directory)|r|/srv/corpus/
+2026-12-05T23:48:37.937753+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|fail (No such file or directory)|r|/srv/corpus/
+2026-12-05T23:48:37.937786+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.937816+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_real_filename_at|fail (No such file or directory)|/srv/corpus/dir one->
+2026-12-05T23:48:37.937899+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/
+2026-12-05T23:48:37.937958+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/
+2026-12-05T23:48:37.938058+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:2:0
+2026-12-05T23:48:37.938122+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/
+2026-12-05T23:48:37.938181+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|//srv
+2026-12-05T23:48:37.938214+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1177346:0
+2026-12-05T23:48:37.938240+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|//srv/corpus
+2026-12-05T23:48:37.938272+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|//srv/corpus
+2026-12-05T23:48:37.938312+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.938348+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/
+2026-12-05T23:48:37.938378+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.938435+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|//srv
+2026-12-05T23:48:37.938468+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|//srv/corpus
+2026-12-05T23:48:37.938500+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.938526+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fdopendir|ok|/srv/corpus
+2026-12-05T23:48:37.938551+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.938582+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.938614+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.938639+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.938664+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.938698+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.938743+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.938767+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.938798+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.938859+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.938891+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.938920+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (Argument list too long)|
+2026-12-05T23:48:37.938949+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.938973+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|closedir|ok|
+2026-12-05T23:48:37.939002+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|fail (No such file or directory)|r|/srv/corpus/
+2026-12-05T23:48:37.939040+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|fail (No such file or directory)|r|/srv/corpus/
+2026-12-05T23:48:37.939089+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.939151+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_real_filename_at|fail (No such file or directory)|/srv/corpus/dir one->
+2026-12-05T23:48:37.939184+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/
+2026-12-05T23:48:37.939223+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/
+2026-12-05T23:48:37.939256+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:2:0
+2026-12-05T23:48:37.939288+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/
+2026-12-05T23:48:37.939318+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|//srv
+2026-12-05T23:48:37.939344+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1177346:0
+2026-12-05T23:48:37.939390+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|//srv/corpus
+2026-12-05T23:48:37.939421+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|//srv/corpus
+2026-12-05T23:48:37.939447+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.939474+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/
+2026-12-05T23:48:37.939878+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.939915+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|//srv
+2026-12-05T23:48:37.939948+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|//srv/corpus
+2026-12-05T23:48:37.939989+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.940019+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fdopendir|ok|/srv/corpus
+2026-12-05T23:48:37.940062+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.940093+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.940122+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.940151+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.940180+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.940211+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.940240+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.940269+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.940298+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.940329+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.940357+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.940385+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (Argument list too long)|
+2026-12-05T23:48:37.940421+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.940451+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|closedir|ok|
+2026-12-05T23:48:37.940479+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.940508+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.940538+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.940566+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.940639+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.940672+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179394:0
+2026-12-05T23:48:37.940703+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connectpath|ok|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.940740+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fgetxattr|fail (Permission denied)|/srv/corpus/readonly.txt|user.DOSATTRIB
+2026-12-05T23:48:37.940911+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fgetxattr|fail (No data available)|/srv/corpus/readonly.txt|user.DOSATTRIB
+2026-12-05T23:48:37.941098+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_dos_attributes|fail (No data available)|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.941201+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179394:0
+2026-12-05T23:48:37.941237+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.941267+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.941293+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_nt_acl|ok|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.941322+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.941397+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|create_file|fail (No such file or directory)|0x120089|file|open|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.941464+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus
+2026-12-05T23:48:37.941538+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|chdir|ok|chdir|/srv/corpus
+2026-12-05T23:48:37.941594+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.941627+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.941672+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.941698+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.941724+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.941748+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.941779+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.941850+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.941906+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.941954+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connectpath|ok|/srv/corpus
+2026-12-05T23:48:37.942016+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.942104+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.942139+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus
+2026-12-05T23:48:37.942165+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.942190+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.942218+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus
+2026-12-05T23:48:37.942244+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus
+2026-12-05T23:48:37.942270+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_nt_acl|ok|/srv/corpus
+2026-12-05T23:48:37.942295+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|create_file|ok|0x81|dir|open|/srv/corpus
+2026-12-05T23:48:37.942321+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fgetxattr|fail (No data available)|/srv/corpus|user.DOSATTRIB
+2026-12-05T23:48:37.942372+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_dos_attributes|fail (No data available)|/srv/corpus
+2026-12-05T23:48:37.942416+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_alloc_size|ok|0
+2026-12-05T23:48:37.942441+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus
+2026-12-05T23:48:37.942499+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|chdir|ok|chdir|/srv/corpus
+2026-12-05T23:48:37.942550+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.942607+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.942657+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.942713+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fdopendir|ok|/srv/corpus
+2026-12-05T23:48:37.942784+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstatat|ok|/srv/corpus//srv/corpus/readonly.txt
+2026-12-05T23:48:37.942842+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.942904+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.942954+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179394:0
+2026-12-05T23:48:37.942986+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fgetxattr|fail (Permission denied)|/srv/corpus/readonly.txt|user.DOSATTRIB
+2026-12-05T23:48:37.943168+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fgetxattr|fail (No data available)|/srv/corpus/readonly.txt|user.DOSATTRIB
+2026-12-05T23:48:37.943398+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_dos_attributes|fail (No data available)|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.943442+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179394:0
+2026-12-05T23:48:37.943474+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_alloc_size|ok|4096
+2026-12-05T23:48:37.943590+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|freaddir_attr|fail (No data available)|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.943658+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fs_file_id|ok|1179394
+2026-12-05T23:48:37.943699+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|flistxattr|ok|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.943732+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179394:0
+2026-12-05T23:48:37.943757+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.943808+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|chdir|ok|chdir|/srv/corpus
+2026-12-05T23:48:37.943866+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.943924+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.943973+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.944028+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.944096+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.944129+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.944164+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.944200+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.944225+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179394:0
+2026-12-05T23:48:37.944249+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connectpath|ok|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.944280+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fgetxattr|fail (Permission denied)|/srv/corpus/readonly.txt|user.DOSATTRIB
+2026-12-05T23:48:37.944428+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fgetxattr|fail (No data available)|/srv/corpus/readonly.txt|user.DOSATTRIB
+2026-12-05T23:48:37.944624+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_dos_attributes|fail (No data available)|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.944669+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179394:0
+2026-12-05T23:48:37.944703+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.944730+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.944755+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_nt_acl|ok|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.944821+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.944895+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus
+2026-12-05T23:48:37.944946+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus
+2026-12-05T23:48:37.944994+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_nt_acl|ok|/srv/corpus
+2026-12-05T23:48:37.945059+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179394:0
+2026-12-05T23:48:37.945122+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.945173+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.945222+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_nt_acl|ok|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.945254+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connectpath|ok|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.945280+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.945311+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.945342+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.945387+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.945419+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus
+2026-12-05T23:48:37.945444+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus
+2026-12-05T23:48:37.945468+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_nt_acl|ok|/srv/corpus
+2026-12-05T23:48:37.945494+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus
+2026-12-05T23:48:37.945519+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|create_file|ok|0x10000|file|open|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.945552+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fgetxattr|fail (Permission denied)|/srv/corpus/readonly.txt|user.DOSATTRIB
+2026-12-05T23:48:37.945719+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fgetxattr|fail (No data available)|/srv/corpus/readonly.txt|user.DOSATTRIB
+2026-12-05T23:48:37.945883+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_dos_attributes|fail (No data available)|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.945956+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_alloc_size|ok|4096
+2026-12-05T23:48:37.945990+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus
+2026-12-05T23:48:37.946019+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|chdir|ok|chdir|/srv/corpus
+2026-12-05T23:48:37.946114+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.946148+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.946181+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.946206+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.946232+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179394:0
+2026-12-05T23:48:37.946285+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connectpath|ok|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.946344+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.946407+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.946443+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.946475+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|unlinkat|ok|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.946502+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus
+2026-12-05T23:48:37.946564+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connectpath|ok|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.946614+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.946670+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.946720+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus/readonly.txt
+2026-12-05T23:48:37.946780+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|closedir|ok|
+2026-12-05T23:48:37.946838+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.946886+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.946942+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.946990+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|fail (No such file or directory)|r|/srv/corpus/missing.txt
+2026-12-05T23:48:37.947072+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.947135+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_real_filename_at|fail (No such file or directory)|./missing.txt->
+2026-12-05T23:48:37.947193+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.947242+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fdopendir|ok|/srv/corpus
+2026-12-05T23:48:37.947292+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.947341+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.947405+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.947460+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.947507+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.947540+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.947564+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.947592+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.947626+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.947651+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (Argument list too long)|
+2026-12-05T23:48:37.947683+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.947717+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|closedir|ok|
+2026-12-05T23:48:37.947742+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connectpath|ok|/srv/corpus/missing.txt
+2026-12-05T23:48:37.947767+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|create_file|fail (No such file or directory)|0x120089|file|open|/srv/corpus/missing.txt
+2026-12-05T23:48:37.947795+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus
+2026-12-05T23:48:37.947820+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.947844+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.947868+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.947892+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|fail (No such file or directory)|r|/srv/corpus/dir one
+2026-12-05T23:48:37.947927+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.947957+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_real_filename_at|fail (No such file or directory)|./dir one->
+2026-12-05T23:48:37.947988+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.948017+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fdopendir|ok|/srv/corpus
+2026-12-05T23:48:37.948067+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.948093+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.948118+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.948143+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.948168+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.948192+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.948233+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.948260+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.948326+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.948391+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (Argument list too long)|
+2026-12-05T23:48:37.948447+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.948502+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|closedir|ok|
+2026-12-05T23:48:37.948550+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connectpath|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.948598+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.948645+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus
+2026-12-05T23:48:37.948702+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus
+2026-12-05T23:48:37.948758+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_nt_acl|ok|/srv/corpus
+2026-12-05T23:48:37.948844+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|mkdirat|ok|/srv/corpus/.::TMPNAME:D:5050%18005190133184518093:dir one
+2026-12-05T23:48:37.948913+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus/.::TMPNAME:D:5050%18005190133184518093:dir one
+2026-12-05T23:48:37.948943+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/.::TMPNAME:D:5050%18005190133184518093:dir one
+2026-12-05T23:48:37.948969+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/.::TMPNAME:D:5050%18005190133184518093:dir one
+2026-12-05T23:48:37.948994+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus/.::TMPNAME:D:5050%18005190133184518093:dir one
+2026-12-05T23:48:37.949027+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fsetxattr|ok|/srv/corpus/.::TMPNAME:D:5050%18005190133184518093:dir one|user.DOSATTRIB
+2026-12-05T23:48:37.949081+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fset_dos_attributes|ok|/srv/corpus/.::TMPNAME:D:5050%18005190133184518093:dir one
+2026-12-05T23:48:37.949119+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|renameat|ok|/srv/corpus/.::TMPNAME:D:5050%18005190133184518093:dir one|/srv/corpus/dir one
+2026-12-05T23:48:37.949152+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179394:0
+2026-12-05T23:48:37.949178+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.949208+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connectpath|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.949238+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.949269+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.949300+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|create_file|ok|0x80|dir|create|/srv/corpus/dir one
+2026-12-05T23:48:37.949337+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_alloc_size|ok|0
+2026-12-05T23:48:37.949381+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus
+2026-12-05T23:48:37.949406+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|chdir|ok|chdir|/srv/corpus
+2026-12-05T23:48:37.949431+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.949455+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.949485+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.949509+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.949539+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.949564+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.949589+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.949613+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus/locked
+2026-12-05T23:48:37.949648+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/locked
+2026-12-05T23:48:37.949689+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179393:0
+2026-12-05T23:48:37.949716+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connectpath|ok|/srv/corpus/locked
+2026-12-05T23:48:37.949742+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179393:0
+2026-12-05T23:48:37.949766+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|fail (Permission denied)|r|/srv/corpus/locked
+2026-12-05T23:48:37.949791+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus/locked
+2026-12-05T23:48:37.949819+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|create_file|fail (Permission denied)|0x81|dir|open|/srv/corpus/locked
+2026-12-05T23:48:37.949856+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus
+2026-12-05T23:48:37.949887+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus/
+2026-12-05T23:48:37.949918+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/locked
+2026-12-05T23:48:37.949947+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179393:0
+2026-12-05T23:48:37.949976+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|fail (Permission denied)|r|/srv/corpus/locked/x
+2026-12-05T23:48:37.950002+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstatat|fail (Permission denied)|/srv/corpus/locked//srv/corpus/x
+2026-12-05T23:48:37.950057+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus/locked
+2026-12-05T23:48:37.950090+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.950121+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.950148+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.950180+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus/dir one
+2026-12-05T23:48:37.950209+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.950235+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179394:0
+2026-12-05T23:48:37.950260+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connectpath|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.950284+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179394:0
+2026-12-05T23:48:37.950312+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus/dir one
+2026-12-05T23:48:37.950337+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.950377+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.950401+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.950425+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.950455+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.950485+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_nt_acl|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.950513+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|create_file|ok|0x81|dir|open|/srv/corpus/dir one
+2026-12-05T23:48:37.950539+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fgetxattr|ok|/srv/corpus/dir one|user.DOSATTRIB
+2026-12-05T23:48:37.950563+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_dos_attributes|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.950587+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_alloc_size|ok|0
+2026-12-05T23:48:37.950611+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus
+2026-12-05T23:48:37.950636+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|chdir|ok|chdir|/srv/corpus
+2026-12-05T23:48:37.950660+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.950686+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.950716+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.950741+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fdopendir|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.950766+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstatat|fail (No such file or directory)|/srv/corpus/dir one//srv/corpus/b.txt
+2026-12-05T23:48:37.950791+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_real_filename_at|fail (No such file or directory)|dir one/b.txt->
+2026-12-05T23:48:37.950816+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus/dir one
+2026-12-05T23:48:37.950840+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fdopendir|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.950867+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.950891+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.950915+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.950946+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.950979+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.951004+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|closedir|ok|
+2026-12-05T23:48:37.951057+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|closedir|ok|
+2026-12-05T23:48:37.951084+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.951154+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.951183+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.951208+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.951269+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.951327+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.951375+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connectpath|ok|/srv/corpus
+2026-12-05T23:48:37.951407+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.951436+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.951465+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus
+2026-12-05T23:48:37.951489+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.951526+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.951557+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus
+2026-12-05T23:48:37.951586+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus
+2026-12-05T23:48:37.951612+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_nt_acl|ok|/srv/corpus
+2026-12-05T23:48:37.951639+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|create_file|ok|0x81|dir|open|/srv/corpus
+2026-12-05T23:48:37.951663+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fgetxattr|fail (No data available)|/srv/corpus|user.DOSATTRIB
+2026-12-05T23:48:37.951688+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_dos_attributes|fail (No data available)|/srv/corpus
+2026-12-05T23:48:37.951712+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_alloc_size|ok|0
+2026-12-05T23:48:37.951740+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus
+2026-12-05T23:48:37.951765+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|chdir|ok|chdir|/srv/corpus
+2026-12-05T23:48:37.951789+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.951813+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.951845+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.951871+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fdopendir|ok|/srv/corpus
+2026-12-05T23:48:37.951894+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstatat|fail (No such file or directory)|/srv/corpus//srv/corpus/pipe|name.txt
+2026-12-05T23:48:37.951920+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_real_filename_at|fail (No such file or directory)|./pipe|name.txt->
+2026-12-05T23:48:37.951951+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.951978+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fdopendir|ok|/srv/corpus
+2026-12-05T23:48:37.952006+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.952043+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.952070+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.952125+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.952170+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.952234+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.952291+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.952371+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.952405+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.952430+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No such file or directory)|
+2026-12-05T23:48:37.952459+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.952484+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (Argument list too long)|
+2026-12-05T23:48:37.952508+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.952536+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|closedir|ok|
+2026-12-05T23:48:37.952561+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|closedir|ok|
+2026-12-05T23:48:37.952585+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.952609+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.952633+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.952664+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.952697+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.952728+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.952779+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connectpath|ok|/srv/corpus
+2026-12-05T23:48:37.952836+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.952885+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.952917+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus
+2026-12-05T23:48:37.952949+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.952979+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.953010+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus
+2026-12-05T23:48:37.953049+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus
+2026-12-05T23:48:37.953080+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_nt_acl|ok|/srv/corpus
+2026-12-05T23:48:37.953111+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|create_file|ok|0x81|dir|open|/srv/corpus
+2026-12-05T23:48:37.953141+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fgetxattr|fail (No data available)|/srv/corpus|user.DOSATTRIB
+2026-12-05T23:48:37.953172+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_dos_attributes|fail (No data available)|/srv/corpus
+2026-12-05T23:48:37.953210+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_alloc_size|ok|0
+2026-12-05T23:48:37.953257+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus
+2026-12-05T23:48:37.953286+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|chdir|ok|chdir|/srv/corpus
+2026-12-05T23:48:37.953316+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.953345+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.953374+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.953398+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fdopendir|ok|/srv/corpus
+2026-12-05T23:48:37.953427+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstatat|ok|/srv/corpus//srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.953457+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.953487+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.953517+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179398:0
+2026-12-05T23:48:37.953615+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fgetxattr|ok|/srv/corpus/ñandú é.txt|user.DOSATTRIB
+2026-12-05T23:48:37.953660+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_dos_attributes|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.953690+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179398:0
+2026-12-05T23:48:37.953716+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_alloc_size|ok|4096
+2026-12-05T23:48:37.953740+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|freaddir_attr|fail (Operation not supported)|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.953766+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fs_file_id|ok|1179398
+2026-12-05T23:48:37.953798+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|flistxattr|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.953824+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179398:0
+2026-12-05T23:48:37.953849+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.953886+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.953928+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.953952+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.953982+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.954007+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.954088+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179398:0
+2026-12-05T23:48:37.954151+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connectpath|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.954208+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fgetxattr|ok|/srv/corpus/ñandú é.txt|user.DOSATTRIB
+2026-12-05T23:48:37.954266+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_dos_attributes|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.954323+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179398:0
+2026-12-05T23:48:37.954413+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.954447+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.954473+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_nt_acl|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.954508+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.954538+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus
+2026-12-05T23:48:37.954564+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus
+2026-12-05T23:48:37.954589+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_nt_acl|ok|/srv/corpus
+2026-12-05T23:48:37.954614+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179398:0
+2026-12-05T23:48:37.954638+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.954663+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.954688+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_nt_acl|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.954716+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connectpath|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.954741+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.954765+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.954790+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.954816+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.954840+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus
+2026-12-05T23:48:37.954871+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus
+2026-12-05T23:48:37.954897+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_nt_acl|ok|/srv/corpus
+2026-12-05T23:48:37.954922+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus
+2026-12-05T23:48:37.954947+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|create_file|ok|0x10000|file|open|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.954973+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fgetxattr|ok|/srv/corpus/ñandú é.txt|user.DOSATTRIB
+2026-12-05T23:48:37.954997+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_dos_attributes|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.955022+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_alloc_size|ok|4096
+2026-12-05T23:48:37.955058+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus
+2026-12-05T23:48:37.955094+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|chdir|ok|chdir|/srv/corpus
+2026-12-05T23:48:37.955120+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.955145+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.955169+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.955194+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.955230+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179398:0
+2026-12-05T23:48:37.955256+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connectpath|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.955282+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.955307+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.955332+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.955363+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|unlinkat|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.955389+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus
+2026-12-05T23:48:37.955414+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connectpath|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.955438+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.955463+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.955488+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus/ñandú é.txt
+2026-12-05T23:48:37.955512+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|closedir|ok|
+2026-12-05T23:48:37.955537+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.955568+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.955593+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.955618+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus/dir one
+2026-12-05T23:48:37.955657+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.955681+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179394:0
+2026-12-05T23:48:37.955704+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connectpath|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.955728+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179394:0
+2026-12-05T23:48:37.955753+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.955777+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.955800+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.955824+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.955847+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_nt_acl|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.955871+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|create_file|ok|0x10000|dir|open|/srv/corpus/dir one
+2026-12-05T23:48:37.955908+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fgetxattr|ok|/srv/corpus/dir one|user.DOSATTRIB
+2026-12-05T23:48:37.955933+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_dos_attributes|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.956013+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_alloc_size|ok|0
+2026-12-05T23:48:37.956114+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus
+2026-12-05T23:48:37.956182+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|chdir|ok|chdir|/srv/corpus
+2026-12-05T23:48:37.956233+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.956288+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.956316+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.956341+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.956381+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fgetxattr|ok|/srv/corpus/dir one|user.DOSATTRIB
+2026-12-05T23:48:37.956406+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_dos_attributes|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.956431+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus/dir one
+2026-12-05T23:48:37.956467+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fdopendir|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.956494+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.956518+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (Operation not supported)|
+2026-12-05T23:48:37.956544+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.956568+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (Operation not supported)|
+2026-12-05T23:48:37.956592+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.956616+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|closedir|ok|
+2026-12-05T23:48:37.956640+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus/dir one
+2026-12-05T23:48:37.956665+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fdopendir|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.956690+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.956714+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (Operation not supported)|
+2026-12-05T23:48:37.956738+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.956761+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (Operation not supported)|
+2026-12-05T23:48:37.956791+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:37.956816+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|closedir|ok|
+2026-12-05T23:48:37.956840+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connectpath|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.956865+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:37.956889+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:37.956913+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.956938+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|lstat|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.956980+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|unlinkat|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.957006+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus
+2026-12-05T23:48:37.957047+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connectpath|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.957076+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.957101+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.957126+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus/dir one
+2026-12-05T23:48:37.957284+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|chdir|ok|chdir|/srv/corpus
+2026-12-05T23:48:37.957353+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.957386+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:37.957423+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.957453+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|chdir|ok|chdir|/
+2026-12-05T23:48:37.957486+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:37.957515+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:2:0
+2026-12-05T23:48:37.957548+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/
+2026-12-05T23:48:37.957592+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|disconnect|ok|corpus
+2026-12-05T23:48:38.077948+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connect|ok|corpus
+2026-12-05T23:48:38.078018+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|realpath|ok|/srv/corpus
+2026-12-05T23:48:38.078336+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|realpath|ok|/srv/corpus
+2026-12-05T23:48:38.078405+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:38.078449+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|statvfs|ok|
+2026-12-05T23:48:38.078481+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:38.078512+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fs_capabilities|ok|
+2026-12-05T23:48:38.078801+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|chdir|ok|chdir|/srv/corpus
+2026-12-05T23:48:38.078890+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:38.078927+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:38.078953+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|getwd|ok|/srv/corpus
+2026-12-05T23:48:38.079013+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:38.079082+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:38.079161+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:38.079214+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:38.079264+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:38.079309+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:38.079368+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:38.079431+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connectpath|ok|/srv/corpus
+2026-12-05T23:48:38.079481+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:38.079529+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:38.079586+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus
+2026-12-05T23:48:38.079642+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:38.079698+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:38.079748+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus
+2026-12-05T23:48:38.079797+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|sys_acl_get_fd|ok|/srv/corpus
+2026-12-05T23:48:38.079841+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_nt_acl|ok|/srv/corpus
+2026-12-05T23:48:38.079898+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|create_file|ok|0x81|dir|open|/srv/corpus
+2026-12-05T23:48:38.079936+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fgetxattr|fail (No data available)|/srv/corpus|user.DOSATTRIB
+2026-12-05T23:48:38.079962+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_dos_attributes|fail (No data available)|/srv/corpus
+2026-12-05T23:48:38.079987+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_alloc_size|ok|0
+2026-12-05T23:48:38.080011+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus
+2026-12-05T23:48:38.080079+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|chdir|ok|chdir|/srv/corpus
+2026-12-05T23:48:38.080146+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:38.080180+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:38.080205+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:38.080233+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fdopendir|ok|/srv/corpus
+2026-12-05T23:48:38.080259+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:38.080320+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:38.080364+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:38.080400+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fgetxattr|fail (No data available)|/srv/corpus|user.DOSATTRIB
+2026-12-05T23:48:38.080425+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_dos_attributes|fail (No data available)|/srv/corpus
+2026-12-05T23:48:38.080456+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_alloc_size|ok|0
+2026-12-05T23:48:38.080483+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|freaddir_attr|fail (No data available)|/srv/corpus
+2026-12-05T23:48:38.080509+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fs_file_id|ok|1179390
+2026-12-05T23:48:38.080547+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|flistxattr|ok|/srv/corpus
+2026-12-05T23:48:38.080579+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:38.080604+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus
+2026-12-05T23:48:38.080633+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:38.080658+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:38.080682+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:38.080711+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fgetxattr|fail (No data available)|/srv/corpus|user.DOSATTRIB
+2026-12-05T23:48:38.080736+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_dos_attributes|fail (No data available)|/srv/corpus
+2026-12-05T23:48:38.080767+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_alloc_size|ok|0
+2026-12-05T23:48:38.080792+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|freaddir_attr|fail (No data available)|/srv/corpus
+2026-12-05T23:48:38.080816+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fs_file_id|fail (No data available)|0
+2026-12-05T23:48:38.080847+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|flistxattr|ok|/srv/corpus
+2026-12-05T23:48:38.080872+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|fail (No data available)|0:0:0
+2026-12-05T23:48:38.080897+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus
+2026-12-05T23:48:38.080921+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:38.080946+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No data available)|
+2026-12-05T23:48:38.080976+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus/dir
+2026-12-05T23:48:38.081007+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/dir
+2026-12-05T23:48:38.081040+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179397:0
+2026-12-05T23:48:38.081068+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fgetxattr|ok|/srv/corpus/dir|user.DOSATTRIB
+2026-12-05T23:48:38.081093+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_dos_attributes|ok|/srv/corpus/dir
+2026-12-05T23:48:38.081124+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_alloc_size|ok|0
+2026-12-05T23:48:38.081148+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|freaddir_attr|fail (Operation not supported)|/srv/corpus/dir
+2026-12-05T23:48:38.081177+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fs_file_id|ok|1179397
+2026-12-05T23:48:38.081209+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|flistxattr|ok|/srv/corpus/dir
+2026-12-05T23:48:38.081234+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179397:0
+2026-12-05T23:48:38.081259+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus/dir
+2026-12-05T23:48:38.081283+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:38.081307+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (Operation not supported)|
+2026-12-05T23:48:38.081338+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus/locked
+2026-12-05T23:48:38.081363+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus/locked
+2026-12-05T23:48:38.081387+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179393:0
+2026-12-05T23:48:38.081417+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fgetxattr|fail (Permission denied)|/srv/corpus/locked|user.DOSATTRIB
+2026-12-05T23:48:38.081580+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fgetxattr|fail (No data available)|/srv/corpus/locked|user.DOSATTRIB
+2026-12-05T23:48:38.081833+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_dos_attributes|fail (No data available)|/srv/corpus/locked
+2026-12-05T23:48:38.081879+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_alloc_size|ok|0
+2026-12-05T23:48:38.081914+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|freaddir_attr|fail (No data available)|/srv/corpus/locked
+2026-12-05T23:48:38.081978+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fs_file_id|ok|1179393
+2026-12-05T23:48:38.082026+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|flistxattr|ok|/srv/corpus/locked
+2026-12-05T23:48:38.082072+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179393:0
+2026-12-05T23:48:38.082113+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus/locked
+2026-12-05T23:48:38.082141+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:38.082171+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No data available)|
+2026-12-05T23:48:38.082197+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:38.082222+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|translate_name|fail (No data available)|
+2026-12-05T23:48:38.082247+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:38.082274+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|chdir|ok|chdir|/srv/corpus
+2026-12-05T23:48:38.082314+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:38.082338+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:38.082384+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:38.082408+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|readdir|ok|
+2026-12-05T23:48:38.082468+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|closedir|ok|
+2026-12-05T23:48:38.082510+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:38.082537+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:38.082565+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:38.082590+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|openat|ok|r|/srv/corpus
+2026-12-05T23:48:38.082615+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:38.082639+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:38.082664+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|connectpath|ok|/srv/corpus
+2026-12-05T23:48:38.082689+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:38.082713+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fstat|ok|/srv/corpus
+2026-12-05T23:48:38.082740+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|create_file|ok|0x80|dir|open|/srv/corpus
+2026-12-05T23:48:38.082766+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fgetxattr|fail (No data available)|/srv/corpus|user.DOSATTRIB
+2026-12-05T23:48:38.082790+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|fget_dos_attributes|fail (No data available)|/srv/corpus
+2026-12-05T23:48:38.082824+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_alloc_size|ok|0
+2026-12-05T23:48:38.082856+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus
+2026-12-05T23:48:38.082881+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:38.082906+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|disk_free|ok|/srv/corpus
+2026-12-05T23:48:38.082950+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_quota|ok|/srv/corpus
+2026-12-05T23:48:38.082975+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|get_quota|ok|/srv/corpus
+2026-12-05T23:48:38.082999+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|close|ok|/srv/corpus
+2026-12-05T23:48:38.083173+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|chdir|ok|chdir|/srv/corpus
+2026-12-05T23:48:38.083229+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:38.083267+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:1179390:0
+2026-12-05T23:48:38.083306+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:38.083719+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|chdir|ok|chdir|/
+2026-12-05T23:48:38.083846+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/srv/corpus
+2026-12-05T23:48:38.083951+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|file_id_create|ok|2049:2:0
+2026-12-05T23:48:38.084079+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|stat|ok|/
+2026-12-05T23:48:38.084144+01:00 [SMB AUDIT] ana.garcia-x|127.0.0.1|debian|corpus|disconnect|ok|corpus

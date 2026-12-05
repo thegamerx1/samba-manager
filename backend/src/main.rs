@@ -1,205 +1,135 @@
-#![feature(proc_macro_hygiene, decl_macro)]
-#[macro_use]
-extern crate rocket;
-mod argus;
-mod db;
-mod guards;
-mod log;
-mod models;
-mod schema;
+use std::io::BufRead;
+use std::net::SocketAddr;
+use std::path::PathBuf;
+use std::sync::Arc;
+use std::time::Duration;
 
-#[macro_use]
-extern crate diesel;
-#[macro_use]
-extern crate diesel_migrations;
-// #[macro_use]
-extern crate rocket_sync_db_pools;
+use anyhow::{Context, Result, bail};
+use clap::{Parser, Subcommand};
+use tokio::sync::{broadcast, watch};
 
-use argus::EnvLog;
-use db::FilterData;
-use db::{get_filters, get_logs};
-use dotenv::dotenv;
-use fuzzy_matcher::skim::SkimMatcherV2;
-use fuzzy_matcher::FuzzyMatcher;
-use guards::{create_from_now, Admin};
-use models::Log;
-use rocket::fairing::{self, AdHoc};
-use rocket::form::prelude::*;
-use rocket::fs::FileServer;
-use rocket::http::Status;
-use rocket::http::{Cookie, CookieJar};
-use rocket::response::stream::{Event, EventStream};
-use rocket::response::Redirect;
-use rocket::serde::json::{to_string, Json};
-use rocket::serde::{Deserialize, Serialize};
-use rocket::tokio::select;
-use rocket::tokio::sync::broadcast::{channel, Sender};
-use rocket::{Build, Rocket, Shutdown, State};
-use rocket_sync_db_pools::database;
+use samba_manager::api::{self, AppState};
+use samba_manager::auth::Auth;
+use samba_manager::config::{self, Config};
+use samba_manager::{ingest, maintenance, store};
 
-#[database("sqlite_logs")]
-pub struct MyConn(diesel::SqliteConnection);
+#[derive(Parser)]
+#[command(version, about = "Web viewer for Samba full_audit logs")]
+struct Cli {
+    /// Configuration file.
+    #[arg(long, short, env = "SAMBA_MANAGER_CONFIG", default_value = config::DEFAULT_CONFIG_PATH)]
+    config: PathBuf,
+    #[command(subcommand)]
+    command: Option<Command>,
+}
 
-embed_migrations!();
+#[derive(Subcommand)]
+enum Command {
+    /// Run the web server and the log follower (default).
+    Serve,
+    /// Read a password from stdin and print its hash for `auth.password_hash`.
+    HashPassword,
+    /// Validate the configuration file and exit.
+    CheckConfig,
+}
 
-async fn run_migrations(rocket: Rocket<Build>) -> fairing::Result {
-    let db = MyConn::get_one(&rocket).await.expect("database connection");
-    db.run(|conn| match embedded_migrations::run(conn) {
-        Ok(()) => Ok(rocket),
-        Err(e) => {
-            error!("Failed to run database migrations: {:?}", e);
-            Err(rocket)
+fn main() -> Result<()> {
+    let cli = Cli::parse();
+    match cli.command.unwrap_or(Command::Serve) {
+        Command::HashPassword => {
+            let mut line = String::new();
+            std::io::stdin().lock().read_line(&mut line)?;
+            let password = line.trim_end_matches(['\r', '\n']);
+            if password.chars().count() < 12 {
+                bail!("use a password of at least 12 characters");
+            }
+            println!("{}", config::hash_password(password)?);
+            Ok(())
         }
-    })
-    .await
-}
-
-#[post("/log?<count>&<before>&<after>&<share_name>&<client_name>&<client_ip>&<actions>&<search>")]
-pub async fn getlog(
-    _admin: Admin,
-    conn: MyConn,
-    count: Option<i64>,
-    before: Option<i64>,
-    after: Option<i64>,
-    share_name: Option<String>,
-    client_name: Option<String>,
-    client_ip: Option<String>,
-    actions: Option<String>,
-    search: Option<String>,
-) -> Json<Vec<Log>> {
-    let mut results = get_logs(
-        conn,
-        count.unwrap_or(50),
-        before,
-        after,
-        client_name,
-        client_ip,
-        share_name,
-        actions,
-    )
-    .await;
-    if search.is_some() {
-        let matcher = SkimMatcherV2::default();
-        let search = search.unwrap();
-        results = results
-            .iter()
-            .cloned()
-            .filter(|log| {
-                let mut score = [0, 0];
-                if let Some(scor) = matcher.fuzzy_match(log.path.as_str(), &search) {
-                    score[0] = scor
-                };
-                match &log.path2 {
-                    Some(path) => {
-                        if let Some(scor) = matcher.fuzzy_match(path.as_str(), &search) {
-                            score[1] = scor
-                        }
-                    }
-                    None => (),
-                }
-                score.iter().any(|score| score > &30)
-            })
-            .collect();
-    }
-
-    Json(results)
-}
-
-#[post("/filters")]
-pub async fn getfilters(_admin: Admin, conn: MyConn) -> Json<FilterData> {
-    Json(get_filters(conn).await)
-}
-
-#[get("/sse")]
-async fn events(events: &State<Sender<Log>>, mut end: Shutdown, _admin: Admin) -> EventStream![] {
-    let mut rx = events.subscribe();
-
-    EventStream! {
-        loop {
-            select! {
-                changed = rx.recv() => match changed {
-                    Err(err) => eprintln!("{}", err),
-                    Ok(msg) => yield Event::json(&msg),
-                },
-                _ = &mut end => break,
-            };
+        Command::CheckConfig => {
+            Config::load(&cli.config)?;
+            println!("{}: ok", cli.config.display());
+            Ok(())
+        }
+        Command::Serve => {
+            tracing_subscriber::fmt()
+                .with_env_filter(
+                    tracing_subscriber::EnvFilter::try_from_default_env()
+                        .unwrap_or_else(|_| "info,sqlx=warn,tower_http=warn".into()),
+                )
+                .without_time() // journald adds timestamps
+                .with_ansi(std::io::IsTerminal::is_terminal(&std::io::stdout()))
+                .init();
+            let config = Config::load(&cli.config)?;
+            tokio::runtime::Runtime::new()?.block_on(serve(config))
         }
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, FromForm)]
-#[serde(crate = "rocket::serde")]
-pub struct LoginForm {
-    #[field(validate = len(..20))]
-    pub username: String,
-    #[field(validate = len(..50))]
-    pub password: String,
+async fn serve(config: Config) -> Result<()> {
+    let pool = store::open(&config.database).await?;
+    let auth = Arc::new(Auth::new(config.auth.clone()));
+    let (events, _) = broadcast::channel(1024);
+    let (revoked, _) = broadcast::channel(64);
+    let (shutdown_tx, shutdown) = watch::channel(false);
+    let status = ingest::new_status(&config.log_file);
+
+    let follower = ingest::Follower {
+        pool: pool.clone(),
+        log_file: config.log_file.clone(),
+        rotated_file: config.rotated_file(),
+        events: events.clone(),
+        status: status.clone(),
+    };
+    let ingest_task = tokio::spawn(ingest::supervise(follower, shutdown.clone()));
+    tokio::spawn(maintenance::run(
+        pool.clone(),
+        config.clone(),
+        auth.clone(),
+        shutdown.clone(),
+    ));
+
+    let state = AppState {
+        pool: pool.clone(),
+        auth,
+        events,
+        revoked,
+        ingest: status,
+        shutdown: shutdown.clone(),
+    };
+    let app = api::router(state).into_make_service_with_connect_info::<SocketAddr>();
+    let listener = tokio::net::TcpListener::bind(config.listen)
+        .await
+        .with_context(|| format!("cannot listen on {}", config.listen))?;
+    tracing::info!(
+        "listening on http://{} (log file {})",
+        config.listen,
+        config.log_file.display()
+    );
+
+    let mut on_shutdown = shutdown.clone();
+    tokio::spawn(async move {
+        wait_for_signal().await;
+        tracing::info!("shutting down");
+        let _ = shutdown_tx.send(true);
+    });
+    axum::serve(listener, app)
+        .with_graceful_shutdown(async move {
+            let _ = on_shutdown.changed().await;
+        })
+        .await?;
+
+    // Let the follower finish its current batch.
+    let _ = tokio::time::timeout(Duration::from_secs(10), ingest_task).await;
+    pool.close().await;
+    Ok(())
 }
 
-#[post("/logout")]
-pub fn logout(cookies: &CookieJar<'_>) -> Redirect {
-    cookies.remove_private(Cookie::named("session"));
-    Redirect::to(uri!("/"))
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[serde(crate = "rocket::serde")]
-pub struct LoggedIn {
-    pub logged_in: bool,
-}
-
-#[get("/status")]
-pub fn status(admin: Option<Admin>) -> Json<LoggedIn> {
-    Json(LoggedIn {
-        logged_in: admin.is_some(),
-    })
-}
-
-#[post("/login", data = "<form>")]
-pub fn login(
-    env: &State<EnvLog>,
-    form: Json<LoginForm>,
-    admin: Option<Admin>,
-    cookies: &CookieJar<'_>,
-) -> rocket::http::Status {
-    if admin.is_some() {
-        return Status::NotAcceptable;
+async fn wait_for_signal() {
+    use tokio::signal::unix::{SignalKind, signal};
+    let mut term = signal(SignalKind::terminate()).expect("cannot install SIGTERM handler");
+    tokio::select! {
+        _ = term.recv() => {}
+        _ = tokio::signal::ctrl_c() => {}
     }
-
-    if form.password == env.password && form.username == env.user {
-        let admin = Admin {
-            login: create_from_now(),
-        };
-
-        cookies.add_private(Cookie::new("session", to_string(&admin).unwrap()));
-        Status::NoContent
-    } else {
-        Status::Unauthorized
-    }
-}
-
-#[launch]
-fn rocket() -> _ {
-    dotenv().ok();
-
-    let env = argus::init_env();
-    let (channel, _receiver) = channel(1);
-
-    let file = env.file.clone();
-
-    rocket::build()
-        .manage(channel.clone())
-        .manage(env)
-        .mount("/", FileServer::from("../frontend/build"))
-        .mount(
-            "/api",
-            routes![login, getlog, events, logout, status, getfilters],
-        )
-        .attach(MyConn::fairing())
-        .attach(AdHoc::try_on_ignite("Database Migrations", run_migrations))
-        .attach(AdHoc::try_on_ignite("Log monitor", |rocket| async move {
-            let pool = MyConn::get_one(&rocket).await.unwrap();
-            tokio::spawn(async move { log::monitor(file, pool, channel).await });
-            Ok(rocket)
-        }))
 }
