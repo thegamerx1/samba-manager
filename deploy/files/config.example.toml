@@ -1,0 +1,25 @@
+# samba-manager configuration. `samba-manager check-config` validates it.
+
+# Plain HTTP. For HTTPS, put a reverse proxy in front, listen on 127.0.0.1
+# and set auth.secure_cookie = true.
+listen = "0.0.0.0:8080"
+
+database = "/var/lib/samba-manager/samba-manager.db"
+log_file = "/var/log/samba/audit.log"
+# rotated_file = "/var/log/samba/audit.log.1"
+
+# Delete events older than this. 0 keeps everything.
+retention_days = 365
+
+# Daily consistent copy of the database; the newest `backup_keep` are kept.
+backup_dir = "/var/lib/samba-manager/backups"
+backup_keep = 7
+
+[auth]
+username = "admin"
+# Generate with: samba-manager hash-password   (reads the password from stdin)
+password_hash = ""
+idle_timeout_minutes = 480
+max_session_hours = 168
+# secure_cookie = true    # when served over HTTPS
+# trust_proxy = true      # use X-Forwarded-For; only if the app is reachable only through the proxy
