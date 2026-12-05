@@ -1,0 +1,916 @@
+AUDITORÍA DE PREPARACIÓN PARA PRODUCCIÓN — SAMBA-MANAGER
+Fecha: 4 de diciembre de 2026 (Europe/Madrid)
+Revisión de referencia: b85dce2
+
+DICTAMEN
+El repositorio necesita correcciones antes de utilizarse en producción. Los
+principales bloqueos son la pérdida de registros durante la deduplicación, la
+incompatibilidad del parser con eventos incluidos en la propia muestra, la falta
+de supervisión de la ingesta, sesiones que no se revocan, resultados del panel
+que pueden incumplir los filtros y una construcción/despliegue sin garantías
+suficientes de reproducibilidad, seguridad ni recuperación.
+
+Este documento contiene los problemas y mejoras identificados en la revisión.
+No se ha modificado código, configuración, dependencias ni lockfiles. El único
+archivo añadido al repositorio es este informe. No se han publicado secretos.
+
+ALCANCE Y MÉTODO
+- Lectura de todos los archivos de código propios del backend Rust y del frontend
+  Svelte/TypeScript, migraciones, configuración, Docker, documentación y archivos
+  auxiliares versionados. Inventario de 67 archivos originales al final.
+- Revisión de los manifiestos y de las versiones resueltas en los dos lockfiles:
+  216 paquetes en Cargo.lock y 295 entradas de paquetes en pnpm-lock.yaml. No se
+  ha auditado el código fuente completo de cada dependencia de terceros.
+- Comprobaciones locales de formato, configuración, JSON/YAML y SQL; ejercicios
+  aislados del parser y de funciones del frontend, descritos al final.
+- Consulta de fuentes oficiales para soporte de plataformas, compatibilidad del
+  compilador y algunos avisos de seguridad. Las referencias están junto a los
+  hallazgos correspondientes.
+- No se ha realizado un pentest contra un servicio desplegado, una prueba de
+  carga real, una restauración de backups ni una integración con Samba real.
+- No se han instalado dependencias ni levantado servicios. La compilación Rust
+  no pudo comprobarse por falta de dependencias en la caché local; el chequeo
+  Svelte no pudo ejecutarse por falta de node_modules. El motor Docker no era
+  accesible con los permisos disponibles. Estos límites no se cuentan como bugs.
+- No se ha escaneado exhaustivamente todo el historial Git en busca de secretos.
+  Se ha comprobado el .env actual sin reproducir sus valores.
+
+PRIORIDADES Y EVIDENCIA
+P1: resolver antes del lanzamiento o establecer una mitigación verificable.
+P2: necesario para una operación fiable; planificar antes de producción general.
+P3: mejora de mantenibilidad, experiencia o un requisito condicionado al uso.
+No se ha demostrado una incidencia P0 ni una intrusión existente.
+H: hecho observado en archivos. R: reproducción aislada ejecutada.
+C: impacto condicionado a despliegue, volumen, versiones o concurrencia.
+Una reproducción aislada no equivale a ejecutar la aplicación completa.
+Las rutas y líneas se refieren a la revisión indicada; pueden cambiar al editar.
+
+RESUMEN DE HALLAZGOS: 71 entradas; 22 P1, 42 P2, 7 P3.
+Las prioridades expresan orden de trabajo, no un número de vulnerabilidades
+explotables; incluyen errores, riesgos condicionados y mejoras operativas.
+
+1. INGESTA, PARSING E INTEGRIDAD DE LOS REGISTROS
+
+R001 [P1][H/R] La deduplicación descarta eventos distintos.
+Ubicación: backend/src/db.rs:163-191.
+Problema: después de comparar campos principales, se considera duplicado cuando
+coincide CUALQUIERA de path2, ok, permissions o data, usando OR. Dos valores NULL
+en path2, o dos resultados correctos, bastan para descartar otro evento aunque
+su destino, permisos o información adicional sean diferentes.
+Impacto: pérdida silenciosa de evidencia; por ejemplo, renombrados al mismo
+origen y distinto destino dentro del mismo segundo.
+Mejora: diseñar una identidad fiable del evento y corregir la comparación. Cambiar
+OR por AND por sí solo no resuelve R002. La condición se reprodujo aisladamente.
+
+R002 [P1][H] Se pierde precisión temporal y no existe identidad de origen.
+Ubicación: backend/src/db.rs:48-54,164; backend/src/models.rs:27;
+backend/migrations/2022-09-02-192116_init/up.sql:4.
+Problema: RFC3339 puede contener fracciones, pero timestamp() guarda segundos.
+Dos acciones legítimas idénticas dentro del mismo segundo se confunden con una
+relectura del mismo registro, incluso corrigiendo R001.
+Mejora: conservar la precisión disponible y registrar una identidad basada en la
+fuente y posición/identificador de lectura. Comprobar dos eventos iguales reales
+y el reprocesado del mismo evento: deben conservarse dos y evitarse la relectura.
+
+R003 [P1][H/R] El parser no cubre todas las operaciones que se anuncian.
+Ubicación: backend/src/db.rs:13-25; backend/sandbox/test.log:1;
+readme.md:16.
+Problema: se exige una ruta absoluta con al menos un carácter después de '/'.
+Eventos sin esa estructura, como connect de la muestra incluida, se rechazan.
+Impacto: el visor aparenta auditar acciones que pierde durante la ingesta.
+Mejora: especificar formatos por operación, permitir eventos sin ruta cuando
+corresponda y verificar todas las acciones configuradas en Samba. La expresión
+equivalente en Python aceptó 26 de las 27 líneas de la muestra y rechazó la 1.
+
+R004 [P2][H/R/C] Usuarios y nombres válidos pueden quedar fuera del formato.
+Ubicación: backend/src/db.rs:15,22-24.
+Problema: server_user usa \w+, excluyendo nombres con guion, punto o dominio
+con barra inversa. También se rechazan '/', rutas relativas y nombres con '|';
+campos adicionales con barras pueden no encajar en la expresión. El delimitador
+carece de una política de escape definida por la aplicación.
+Mejora: contrastar el formato con las versiones y configuraciones de Samba
+admitidas, definir una gramática por acción y preservar los registros rechazados.
+Los casos sintéticos con guion, dominio, raíz, ruta relativa y '|' fueron rechazados
+por la expresión equivalente. No se afirma un problema de backtracking de regex.
+
+R005 [P2][H/R] El campo ok nunca representa explícitamente un fallo.
+Ubicación: backend/src/db.rs:20,60; backend/src/models.rs:16.
+Problema: la captura solo reconoce 'ok', por lo que produce Some(true) o None,
+nunca Some(false). Una línea de fallo puede aceptarse poniendo el resultado en
+data, pero queda confundido el fallo con la ausencia de resultado.
+Mejora: parsear éxito/fallo y motivo con un contrato explícito; probar errores
+reales de Samba y mostrarlos de forma inequívoca en el panel. El caso sintético
+con fallo fue aceptado sin captura ok.
+
+R006 [P2][H/R/C] Las máscaras con el bit alto no caben en i32.
+Ubicación: backend/src/db.rs:61-65; backend/src/models.rs:17,34.
+Problema: i32::from_str_radix rechaza, por ejemplo, 0x80000000. Si Samba emite
+esa máscara en una operación soportada, se descarta toda la línea.
+Mejora: representar máscaras con un tipo adecuado sin signo, persistirlo sin
+pérdida y validar dígitos hexadecimales. Verificarlo con muestras reales de las
+operaciones que contienen permisos. La regex admite esa máscara, pero su valor
+excede el máximo de i32.
+
+R007 [P1][H/C] Un error de SQLite puede detener la ingesta sin detener la web.
+Ubicación: backend/src/db.rs:192-206; backend/src/main.rs:200-203.
+Problema: panic!, assert_eq! y unwrap convierten errores de consulta/escritura
+en pánicos. El JoinHandle del monitor se descarta. La web puede seguir sirviendo
+datos antiguos mientras la tarea de ingesta ya ha terminado.
+Mejora: devolver errores tipados, tratar bloqueos y fallos transitorios, supervisar
+la tarea y reflejar su estado en readiness/alertas. Probar disco lleno, bloqueo,
+permisos y errores de E/S sin que desaparezca silenciosamente la monitorización.
+
+R008 [P2][H/C] El proceso tail no tiene un ciclo de vida coordinado.
+Ubicación: backend/src/log.rs:11-44; backend/src/main.rs:202.
+Problema: la tarea que espera al hijo solo imprime y entra en pánico cuando
+termina; no reinicia ni comunica el fallo al servidor. El lector no se coordina
+con Shutdown y no se configura la terminación del hijo al abandonar la tarea.
+Mejora: supervisar hijo y lector juntos, recoger sus resultados y asegurar cierre
+y drenaje ordenados. Verificar muerte de tail, EOF y docker stop. Añadir '--'
+antes de la ruta para que una ruta que empiece por '-' no se interprete como
+opción; esto es inyección de opciones de configuración, no de shell.
+
+R009 [P2][H/C] La lectura no limita líneas ni tolera errores de codificación.
+Ubicación: backend/src/log.rs:32,46; backend/src/db.rs:37.
+Problema: lines() acumula hasta encontrar un salto de línea y next_line().await
+se desempaqueta con unwrap. Una línea enorme puede consumir mucha memoria y
+texto no UTF-8 o un error de lectura puede matar el monitor.
+Mejora: fijar tamaño máximo de registro, política de codificación y tratamiento
+de errores con contadores y cuarentena. Los VARCHAR(n) de SQLite no sustituyen
+la validación de tamaño en la entrada.
+
+R010 [P2][H/C] La recuperación relee el archivo entero y no tiene checkpoint.
+Ubicación: backend/src/log.rs:12-15; backend/src/db.rs:158-206.
+Problema: cada arranque ejecuta tail -F -n +1 y consulta SQLite para cada línea.
+No se persisten posición ni identidad del archivo. Aunque -F sigue rotaciones
+por nombre, no hay recuperación de archivos rotados durante una parada ni
+garantía frente a truncados, relecturas o interrupciones entre lectura y escritura.
+Mejora: checkpoint persistente coordinado con la inserción, estrategia de replay
+y rotación documentada. Medir recuperación con el historial previsto y verificar
+renombrado, creación del siguiente archivo, copytruncate y reinicio intermedio.
+
+R011 [P2][H/C] Inserción y deduplicación no son atómicas entre escritores.
+Ubicación: backend/src/db.rs:158-209; migración inicial up.sql.
+Problema: SELECT e INSERT están separados y no hay restricción UNIQUE de una
+identidad de origen. Además, ORDER BY id DESC para recuperar la fila puede
+devolver la insertada por otro proceso entre ambas sentencias.
+Alcance: el lector actual es secuencial; la carrera requiere otro escritor o
+varias instancias contra la misma base, no se ha observado en el flujo único.
+Mejora: una garantía transaccional y de unicidad basada en la identidad correcta;
+recuperar la fila por el resultado/id del INSERT, no por el máximo global.
+
+2. BASE DE DATOS Y API DE CONSULTA
+
+R012 [P1][H/R] La instalación con una base vacía rompe /api/filters.
+Ubicación: backend/src/db.rs:90-97; frontend/src/routes/dashboard/+layout.svelte:23.
+Problema: .first(c).unwrap() no admite que no exista ningún registro. El panel
+necesita esa respuesta para finalizar su inicialización.
+Mejora: representar explícitamente la ausencia de oldest y devolver filtros
+vacíos válidos. SQLite confirmó que la consulta sobre una tabla nueva no devuelve
+fila; por lectura del código, ese resultado alcanza unwrap. Falta el ensayo HTTP.
+
+R013 [P1][H/R] count permite cargar toda la base en memoria.
+Ubicación: backend/src/main.rs:57-79; backend/src/db.rs:110-121,147.
+Problema: count es i64 sin rango. SQLite interpreta LIMIT negativo como ausencia
+de límite; count=-1, o un valor positivo enorme, fuerza respuestas y trabajo
+desproporcionados. El fuzzy matching agrava el consumo.
+Mejora: limitar el tamaño de página, rechazar valores inválidos y limitar búsqueda
+y tiempos de consulta. La autenticación no evita errores de un cliente legítimo.
+Se comprobó en SQLite que LIMIT -1 devuelve todas las filas de la tabla de prueba.
+
+R014 [P2][H/R/C] Faltan índices para consultas y deduplicación frecuentes.
+Ubicación: migración inicial up.sql; backend/src/db.rs:92-97,121-147,163-176.
+Problema: solo está la clave primaria; se filtra por fecha, cliente, IP, recurso,
+acción y múltiples campos de deduplicación. Los costes aumentan con el historial,
+especialmente en el replay de cada arranque.
+Mejora: diseñar índices según consultas y volumen reales; usar EXPLAIN y medir
+escrituras y lecturas. PRAGMA index_list no mostró índices adicionales y el plan
+de una consulta representativa por fecha/cliente mostró SCAN logs.
+
+R015 [P2][H] La búsqueda se hace después de limitar los resultados.
+Ubicación: backend/src/main.rs:70-102; backend/src/db.rs:121.
+Problema: se cargan primero las últimas 50 filas por defecto y después se busca
+en ellas. Una coincidencia más antigua no se encuentra. El umbral fijo score>30
+tampoco documenta qué ocurre con términos cortos o coincidencias de poco peso.
+Mejora: definir semántica y mover la búsqueda antes de paginar, mediante una
+estrategia indexable/FTS si procede. Probar 51 registros con la única coincidencia
+fuera de los primeros 50 y búsquedas cortas. Informar al usuario del alcance real.
+
+R016 [P2][H] No hay una paginación estable para recorrer el histórico.
+Ubicación: backend/src/db.rs:121-128; frontend/src/lib/api.ts:54-72;
+frontend/src/routes/dashboard/+page.svelte:19.
+Problema: la API ordena por id pero corta por fechas inclusivas de segundos y
+no devuelve cursor. Con muchos eventos en el mismo segundo pueden repetirse o
+saltarse páginas. La interfaz tampoco ofrece cargar registros anteriores.
+Mejora: cursor estable por id o por (fecha,id), orden coherente y metadatos de
+continuación; añadir navegación del histórico y verificar que cada ID aparece
+exactamente una vez durante el recorrido, incluso mientras llegan eventos.
+
+R017 [P2][H] El cálculo de filtros carga combinaciones y devuelve duplicados.
+Ubicación: backend/src/db.rs:92-104; frontend/src/lib/api.ts:113-118.
+Problema: DISTINCT se aplica a la tupla de cuatro dimensiones, no a cada lista.
+Un mismo cliente se repite por cada combinación de IP/recurso/acción. El frontend
+lo deduplica después de descargarlo, con coste innecesario de memoria y red.
+Mejora: obtener valores distintos por dimensión, ordenarlos y limitar o buscar
+las opciones cuando su cardinalidad sea alta. Evitar cargar todas las
+combinaciones históricas solo para construir cuatro desplegables.
+
+R018 [P2][H/C] El monitor reserva una conexión del pool permanentemente.
+Ubicación: backend/src/main.rs:201-202; backend/src/log.rs:10,46-47.
+Problema: MyConn se obtiene al iniciar y vive durante todo el seguimiento. Con
+pool de tamaño 1 no queda una conexión disponible para /log o /filters; con
+otros tamaños se reduce capacidad sin hacerlo visible.
+Mejora: adquirir conexión por operación/lote, o separar explícitamente la conexión
+de ingesta y dimensionar el pool. Probar un pool pequeño y concurrencia real.
+
+R019 [P2][H/C] Falta una política comprobada para concurrencia y fallos SQLite.
+Ubicación: backend/Rocket.toml:1-2; backend/src/db.rs; backend/src/main.rs:40-54.
+Problema: la aplicación no establece ni documenta WAL, busy timeout, política
+de sincronización, recuperación de bloqueos o pruebas de integridad. No se han
+medido los PRAGMA efectivos: algunos valores pueden venir de las bibliotecas.
+Mejora: elegir y comprobar la configuración adecuada para un lector/escritor con
+consultas concurrentes, definir límites de uso de SQLite y verificar recuperación
+tras apagado brusco. No sustituir SQLite por otra base sin justificar el volumen.
+
+R020 [P3][H/C] El modelo limita los IDs a i32 y no formaliza límites de campos.
+Ubicación: backend/src/models.rs:9; backend/src/schema.rs:3;
+migración inicial up.sql:3-14.
+Problema: SQLite puede generar IDs de 64 bits, pero Diesel los lee como i32.
+Un historial que supere ese rango rompe la lectura. Los tamaños VARCHAR(n)
+tampoco son límites de longitud efectivos en SQLite.
+Mejora: alinear los tipos y límites con capacidad/retención, validar tamaños y
+documentar el máximo admitido. Es un riesgo de escala, no un fallo observado.
+
+3. AUTENTICACIÓN, SEGURIDAD Y PROTECCIÓN DE DATOS
+
+R021 [P1][H] El despliegue conserva credenciales administrativas de ejemplo.
+Ubicación: Dockerfile:20-22; docker-compose.yml:8-10; backend/.env:2-4.
+Problema: imagen, Compose y entorno versionado contienen valores de prueba
+predecibles. La guía exige sustituir la clave Rocket, pero no exige cambiar la
+contraseña administrativa antes de publicar el servicio.
+Mejora: eliminar valores utilizables de los ejemplos de producción y exigir
+credenciales explícitas y robustas. Rechazar vacíos/valores de demostración al
+arrancar. No se afirma que haya una instancia real usando estas credenciales.
+
+R022 [P2][H/C] backend/.env está versionado y se copia a la imagen.
+Ubicación: .gitignore:9-12; Dockerfile:5,28; backend/.env.
+Problema: existe una excepción explícita para ese archivo y la copia del backend
+lo incorpora a las capas y al runtime. Hoy contiene configuración de prueba;
+el mecanismo favorece que una credencial real futura quede publicada.
+Mejora: plantilla .env.example sin secretos, configuración externa y exclusión
+del contexto/copia Docker. Revisar historial y rotar únicamente los secretos
+reales que se hayan expuesto; no se ha demostrado una filtración de claves reales.
+
+R023 [P1][H/C] El despliegue expone HTTP sin una frontera de red definida.
+Ubicación: Dockerfile:23-24; docker-compose.yml:16-17; backend/Rocket.toml;
+readme.md:38-50.
+Problema: se publica 8000:80 y Rocket escucha en 0.0.0.0, sin TLS configurado
+ni proxy HTTPS documentado. Credenciales, cookies y registros viajan sin cifrar
+si se utiliza directamente esa URL. La exposición a Internet depende del host.
+Mejora: despliegue HTTPS completo y acceso limitado a la red prevista; si hay
+proxy local, publicar el backend en localhost o una red interna. Probar también
+SSE, certificados y renovación a través del proxy.
+
+R024 [P1][H/C] El contenedor corre como root y puede escribir los logs del host.
+Ubicación: Dockerfile:17-31; docker-compose.yml:13-15.
+Problema: no hay USER y el directorio /var/log/samba se monta en lectura/escritura.
+Un compromiso de la aplicación podría modificar o eliminar la fuente de
+auditoría accesible a través del montaje.
+Mejora: usuario/grupo mínimos y logs montados :ro, limitando escritura a SQLite.
+Resolver de forma explícita el GID/ACL del host para leer archivos syslog:adm
+con modo 660. Revisar capabilities, no-new-privileges y filesystem de solo lectura.
+
+R025 [P1][H/C] El login no limita intentos ni tiene detección de abuso.
+Ubicación: backend/src/main.rs:158-178.
+Problema: la comparación de usuario/contraseña puede repetirse sin rate limit,
+retraso ni señal de intentos fallidos. La gravedad aumenta al exponer el servicio
+y al usar una única cuenta con acceso completo.
+Mejora: límites por origen y globales, tratamiento de abuso y auditoría sin
+contraseñas. Si lo aplica un proxy, documentarlo y probar que no se elude el
+control accediendo directamente al backend ni manipulando cabeceras de origen.
+
+R026 [P2][H] Las validaciones FromForm no protegen el JSON de login.
+Ubicación: backend/src/main.rs:130-136,158-169.
+Problema: los límites declarados con field(validate=...) pertenecen al derivado
+FromForm, pero la ruta recibe Json<LoginForm>. Esos atributos no constituyen
+validación del deserializado JSON utilizado.
+Mejora: validar explícitamente usuario/contraseña recibidos y definir longitudes
+admitidas. Probar entradas vacías y excesivas por HTTP. No se afirma que el cuerpo
+completo sea ilimitado: Rocket dispone de límites de lectura JSON propios.
+
+R027 [P2][H] El arranque valida presencia de variables, pero no sus valores.
+Ubicación: backend/src/argus.rs:11-21; backend/src/main.rs:183-185.
+Problema: expect detecta variables ausentes, pero permite credenciales vacías,
+rutas vacías/inadecuadas y configuraciones de prueba. dotenv().ok() silencia
+errores de lectura sin un diagnóstico de configuración efectivo.
+Mejora: configuración tipada, validación de valores/rutas/permisos y errores de
+arranque accionables que no impriman secretos. Diferenciar desarrollo y producción.
+
+R028 [P1][H] Logout y cambio de credenciales no revocan cookies copiadas.
+Ubicación: backend/src/guards.rs:7-16,25-47; backend/src/main.rs:139-142,169-174.
+Problema: la cookie privada solo lleva la fecha de login. Logout elimina la copia
+del navegador, pero una copia válida sigue autorizando hasta siete días con la
+misma clave Rocket, aunque se cambie la contraseña administrativa.
+Mejora: establecer una política de revocación verificable, con identidad/id o
+versión de sesión, invalidación al cerrar sesión y rotación de credenciales.
+Probar reutilización de una cookie anterior a logout y al cambio de contraseña.
+
+R029 [P1][H] Un SSE ya abierto sigue autorizado tras logout o caducidad.
+Ubicación: backend/src/main.rs:113-127; backend/src/guards.rs:35-47.
+Problema: Admin se verifica solo al abrir el stream. El bucle no vuelve a
+comprobar la sesión, su duración ni su revocación y continúa enviando registros.
+Mejora: cerrar streams al terminar/caducar su sesión y fijar una duración máxima
+coherente. Corregir solo el navegador no protege frente a otro cliente que mantenga
+la conexión. Verificar cierre desde otra pestaña y al superar el vencimiento.
+
+R030 [P2][H/C] Debe verificarse Secure en cookies detrás de un proxy HTTPS.
+Ubicación: backend/src/main.rs:174; Dockerfile:23-25; despliegue HTTPS pendiente.
+Problema: no se fijan atributos explícitos. Rocket aplica protecciones por defecto
+a cookies privadas, pero Secure depende de su configuración TLS; terminar TLS
+en un proxy requiere comprobar el resultado efectivo.
+Mejora: verificar Set-Cookie en producción, exigir Secure donde corresponda y
+mantener HttpOnly, SameSite y expiración coherentes. No se declara que falten
+HttpOnly/SameSite: Rocket los establece por defecto.
+Referencia: https://api.rocket.rs/v0.5/src/rocket/cookies.rs
+Límite: referencia de la rama 0.5; falta validación HTTP de la RC2 instalada.
+
+R031 [P2][H/C] No hay trazabilidad de acceso ni política de cuenta administrativa.
+Ubicación: backend/src/argus.rs:6-7; backend/src/main.rs:158-178;
+backend/src/guards.rs:25-28.
+Problema: existe una sola identidad de configuración y las sesiones no conservan
+un usuario identificable. No se registra quién inicia sesión, consulta o termina
+sesión. Una cuenta compartida impide atribuir accesos a los registros.
+Mejora: definir el modelo de acceso real y registrar los accesos administrativos.
+Si habrá varios operadores, usar identidades individuales/SSO y permisos adecuados.
+No se exige multitenencia ni un sistema de roles si el uso previsto no lo necesita.
+
+R032 [P3][H] API_KEY se configura y anuncia, pero no cambia ninguna ruta.
+Ubicación: backend/src/argus.rs:8,15-18; backend/src/main.rs:195-196;
+Dockerfile:22; docker-compose.yml:10.
+Problema: se advierte que la API se deshabilita sin clave, pero las rutas usan
+Admin y no consultan API_KEY. El aviso y la configuración inducen a error.
+Mejora: eliminar esa configuración o implementar/documentar su propósito real.
+Esto no demuestra un bypass: las rutas de datos sí exigen la sesión Admin.
+
+R033 [P2][H/C] Falta definir políticas HTTP para datos sensibles y navegador.
+Ubicación: backend/src/main.rs:57-179,190-204; backend/Rocket.toml; frontend/src/app.html.
+Problema: el repositorio no fija una política propia de no almacenamiento de
+respuestas de auditoría ni CSP/HSTS adaptadas a su despliegue. La configuración
+efectiva del proxy y las protecciones automáticas de Rocket no se han medido.
+Mejora: comprobar cabeceras reales; definir Cache-Control para información sensible,
+CSP, protección frente a embedding y HSTS según la arquitectura HTTPS. Mantener
+compatibilidad con scripts y SSE. No se afirma que todos los headers estén ausentes
+ni que exista una explotación XSS/CSRF demostrada.
+
+R034 [P2][H] Se imprimen registros completos y estado interno en producción.
+Ubicación: frontend/src/lib/logStore.ts:50; frontend/src/lib/state.ts:58;
+frontend/src/lib/api.ts:29,81; backend/src/log.rs:53; backend/src/db.rs:202.
+Problema: cada cambio vuelca datos de usuarios, IPs, rutas y actividad a consola;
+los errores de parsing imprimen la línea original completa. Esto duplica datos
+sensibles, aumenta ruido/coste y puede contaminar logs con caracteres de control.
+Mejora: retirar trazas de depuración, usar logging estructurado con niveles,
+redacción y límites de tamaño. Conservar evidencia rechazada en un destino
+protegido con retención definida, separado de las trazas operativas normales.
+
+4. SSE, ESTADO Y FUNCIONAMIENTO DEL FRONTEND
+
+R035 [P1][H/C] El canal SSE de capacidad 1 pierde eventos sin recuperación.
+Ubicación: backend/src/main.rs:115-123,186; frontend/src/lib/sse.ts:27-34.
+Problema: una ráfaga o receptor lento causa Lagged; el servidor solo lo imprime
+y el cliente permanece con una vista incompleta. No se asigna id SSE ni se usa
+Last-Event-ID/cursor para recuperar interrupciones. La reconexión automática que
+pueda aportar sse-z/EventSource no recupera por sí sola el historial perdido.
+Mejora: dimensionar el buffer y, sobre todo, implementar resincronización por
+cursor/ID. Probar ráfagas, consumidor lento, corte de red y reanudación exacta.
+
+R036 [P2][H/C] La instantánea HTTP y SSE pueden perder o duplicar filas visibles.
+Ubicación: frontend/src/routes/dashboard/+layout.svelte:18-23;
+frontend/src/lib/api.ts:64-99; frontend/src/lib/logStore.ts:19-27.
+Problema: se abre SSE antes de cargar la instantánea, y loadLogs sustituye todo
+el array. Un evento recibido antes puede desaparecer de la vista; uno que ya
+estuviera en la respuesta puede duplicarse. No hay deduplicación por id.
+Mejora: protocolo de instantánea con watermark/cursor y fusión ordenada por ID.
+Verificar eventos que llegan antes, durante y después de una respuesta HTTP.
+
+R037 [P1][H] Los eventos en vivo incumplen los filtros de la interfaz.
+Ubicación: frontend/src/lib/sse.ts:27-30; frontend/src/lib/logStore.ts:23-27;
+frontend/src/lib/Components/FilterPicker.svelte:22-30.
+Problema: HTTP devuelve un conjunto filtrado, pero addLog inserta cualquier
+evento recibido por SSE, sin comprobar recurso, cliente, IP, acción, fechas o
+búsqueda. El usuario ve resultados que no pertenecen a los criterios mostrados.
+Mejora: aplicar el mismo contrato de filtrado al flujo o separar la colección
+de datos de la vista filtrada. Probar filtro de un recurso con actividad en otro.
+
+R038 [P1][H/R] Una consulta antigua puede sobrescribir el filtro más reciente.
+Ubicación: frontend/src/lib/Components/FilterPicker.svelte:20-34;
+frontend/src/lib/api.ts:64-78.
+Problema: cada cambio dispara una petición y todas escriben al completar, sin
+AbortController, generación de consulta ni comprobación de filtro vigente.
+Mejora: cancelar/descartar respuestas anteriores y aplicar debounce a búsqueda.
+Reproducción: usando el cuerpo real de getLog con dependencias simuladas, se
+solicitó A y luego B; al completar B y después A, la vista terminó mostrando A.
+
+R039 [P2][H] FilterPicker acumula suscripciones tras cada montaje.
+Ubicación: frontend/src/lib/Components/FilterPicker.svelte:18-35;
+frontend/src/routes/dashboard/+page.svelte:14-15.
+Problema: filters.subscribe devuelve una función que nunca se guarda ni ejecuta.
+El onMount es async y tampoco registra limpieza síncrona. Cada remontaje añade
+otro callback; una caída/reconexión SSE puede desmontar y volver a montar el picker.
+Mejora: desuscribir al destruir, cancelar peticiones y controlar errores del
+callback. Verificar que un cambio de filtro produce una única consulta tras
+varias navegaciones y reconexiones.
+
+R040 [P2][H] El dashboard no cierra SSE al destruirse y puede duplicar conexiones.
+Ubicación: frontend/src/routes/dashboard/+layout.svelte:15-28;
+frontend/src/lib/sse.ts:12-45.
+Problema: devolver unsubscribe desde start() no lo registra como limpieza de
+Svelte. subscribe sustituye una referencia global sin cerrar la anterior y
+unsubscribe no comprueba si existe o ya fue cerrada.
+Mejora: limpieza mediante el ciclo de vida del componente, suscripción por
+instancia y cierre idempotente. Probar logout/login repetidos y contar conexiones.
+Este arreglo complementa la revocación de servidor de R029; no la sustituye.
+
+R041 [P1][H/C] Memoria y DOM crecen sin límite durante una sesión larga.
+Ubicación: frontend/src/lib/logStore.ts:23-30;
+frontend/src/routes/dashboard/+page.svelte:18-21; Event.svelte:22.
+Problema: cada evento hace unshift sin límite de retención y se renderiza una
+tarjeta con transición para todas las filas. El coste aumenta con toda la sesión.
+Mejora: buffer acotado, paginación/virtualización y política de seguimiento en
+vivo. Medir memoria y latencia con una carga representativa de producción y
+sesiones prolongadas, también mientras se filtra o se pierde conexión.
+
+R042 [P2][H/R] getLatestLogs devuelve undefined al tener éxito y un error como éxito.
+Ubicación: frontend/src/lib/api.ts:89-104;
+frontend/src/routes/dashboard/+layout.svelte:19-20.
+Problema: el llamador solo marca fetched si el resultado es verdadero. En éxito
+no se retorna nada; en fallo de esquema se devuelve un objeto error, que sí es
+verdadero. Otra consulta de FilterPicker compensa accidentalmente parte del fallo.
+Mejora: devolver un resultado consistente y propagar los fallos como tales.
+Un harness con el cuerpo real confirmó ambos resultados con validación simulada.
+
+R043 [P2][H] Los errores transitorios pueden bloquear la aplicación hasta recargar.
+Ubicación: frontend/src/lib/api.ts:17-35; frontend/src/lib/state.ts:5-8,23-37;
+frontend/src/routes/dashboard/+layout.svelte:15-25.
+Problema: criticalError fija un latch permanente; checkLogin después lanza ''.
+api llega a lanzar la promesa req en lugar de Error. Las llamadas de inicio no
+gestionan todos los rechazos, no tienen plazo/cancelación y started queda true
+aunque la inicialización falle. Un error de red puede dejar un loader permanente.
+Mejora: errores tipados, estados recuperables, timeout/cancelación y reintento
+de cada fase. No tratar cada 5xx transitorio como una sesión irrecuperable.
+
+R044 [P2][H] La expiración de sesión usa un código que el frontend no reconoce.
+Ubicación: backend/src/guards.rs:43-45; frontend/src/lib/api.ts:23-31.
+Problema: el backend responde 410, pero la revalidación de sesión solo contempla
+401/403. En lugar de volver a login, la expiración dispara el error crítico de R043.
+Mejora: unificar el contrato de autenticación y transición de sesión caducada.
+Probar cookie vencida al consultar datos y mientras existe un stream abierto.
+No confluir permiso insuficiente, credenciales incorrectas y sesión vencida.
+
+R045 [P2][H/C] El login depende de un efecto de desmontaje para actualizar sesión.
+Ubicación: frontend/src/routes/login/+page.svelte:10-17,28-45;
+frontend/src/routes/+layout.svelte:11-20.
+Problema: onMount devuelve checkLogin como función de limpieza, en vez de llamarla
+ahí. El POST correcto solo navega a '/'; la comprobación que permite llegar al
+dashboard se produce al destruir la página de login y su promesa no se gestiona.
+Mejora: confirmar/actualizar sesión explícitamente tras login y gestionar errores
+antes de navegar. No se afirma que el login falle siempre: la limpieza actual
+puede hacerlo funcionar. Probar navegación directa y respuesta de estado lenta.
+
+R046 [P2][H/C] No existe una transición de sesión que limpie todos los recursos.
+Ubicación: frontend/src/lib/state.ts:5-20; frontend/src/lib/api.ts:129-139;
+frontend/src/lib/filterState.ts; frontend/src/lib/sse.ts.
+Problema: checkLogin solo cambia dos flags. Logout vacía logs después de otras
+operaciones, sin cerrar SSE/cancelar peticiones ni reiniciar filtros, fetched,
+gotFilters y errores. Respuestas antiguas pueden volver a poblar el store después.
+Mejora: finalizar sesión de forma centralizada, invalidar su generación y limpiar
+todos sus datos/recursos; comprobar logout en otra pestaña y peticiones en vuelo.
+
+R047 [P2][H/C] Las opciones de filtros quedan obsoletas y sus índices son frágiles.
+Ubicación: frontend/src/routes/dashboard/+layout.svelte:23;
+frontend/src/lib/filterState.ts:3-20; FilterPicker.svelte:9-15,23-26,39-64.
+Problema: los metadatos se consultan al inicio y no incorporan nuevos valores
+SSE. Los desplegables guardan índices, no valores; una actualización/reordenación
+puede hacer que el mismo índice seleccione silenciosamente otro recurso/cliente.
+Mejora: selecciones por valor/ID estable y actualización consistente de opciones.
+Probar aparición de un recurso nuevo y actualización de listas con un filtro activo.
+
+R048 [P2][H] El panel omite información necesaria para interpretar la auditoría.
+Ubicación: frontend/src/lib/logStore.ts:4-15; Event.svelte:24-58;
+backend/src/models.rs:11-18.
+Problema: el esquema frontend no conserva ok ni permissions, y la tarjeta no
+muestra server_user ni share_name. No se distingue claramente una operación
+fallida de una correcta ni siempre el usuario/recurso al que pertenece una ruta.
+Mejora: contrato completo entre API y UI; mostrar resultado, identidad y recurso,
+y ofrecer filtros por usuario/periodo cuando formen parte del uso previsto.
+Verificar que el mismo evento mantiene su significado desde Samba hasta pantalla.
+
+R049 [P2][H] La UX de carga y desconexión impide consultar datos ya disponibles.
+Ubicación: frontend/src/routes/dashboard/+page.svelte:14;
+frontend/src/lib/Loader.svelte:9-23; dashboard/+layout.svelte:15-25.
+Problema: el contenido depende de connected y un overlay cubre la aplicación
+si falta SSE o cualquier flag. Una desconexión oculta el histórico ya cargado.
+No hay estados claros de base vacía, sin coincidencias, reintento de consulta
+o actividad en pausa; el recurso general es recargar toda la página.
+Mejora: separar carga HTTP y conexión en vivo, mantener datos con aviso de
+antigüedad y permitir reintentos específicos y estados vacíos útiles.
+
+R050 [P2][H/C] Hay controles sin nombre accesible y un login de ancho fijo.
+Ubicación: FilterPicker.svelte:39-67; Navbar.svelte:9-16;
+login/+page.svelte:57-65,83-91,98-104; Loader.svelte:20-21.
+Problema: filtros y selectores de idioma no tienen etiqueta asociada; el texto
+de la opción/placeholder no sustituye una etiqueta persistente. El login usa
+w-96, con riesgo de desbordamiento en pantallas estrechas. Falta comunicar
+adecuadamente carga/conexión a tecnologías de asistencia y facilitar autocompletado.
+Mejora: labels/aria apropiados, estados anunciables, formulario adaptable y
+atributos de autocomplete; probar teclado, lector de pantalla, zoom y móvil.
+
+R051 [P3][H/C] Idioma, fechas y navegación necesitan coherencia.
+Ubicación: frontend/src/app.html:2; translations/index.ts:6-8,40-45;
+Event.svelte:16-18,57-58; Loader.svelte:17; routes/+layout.svelte:11-14.
+Problema: html conserva lang='en', el idioma de cookie no se valida contra una
+lista permitida y hay texto 'Reload' sin traducir. Las fechas relativas no tienen
+reloj de actualización y la zona horaria no se explica. El layout navega a
+/dashboard en cambios del store sin comprobar la ruta actual.
+Mejora: idioma validado y reflejado en el documento, traducciones completas,
+fecha absoluta con zona y refresco moderado del relativo. Verificar reactividad
+al cambiar idioma y limitar redirecciones a transiciones de sesión necesarias.
+
+5. CONSTRUCCIÓN, DESPLIEGUE Y OPERACIÓN
+
+R052 [P1][H] Las imágenes base usan plataformas fuera de soporte ordinario.
+Ubicación: Dockerfile:2,9,17.
+Problema: Node 16 y Debian 10 Buster ya no reciben mantenimiento ordinario.
+Buster terminó LTS el 30/06/2024; el fin de vida de Node 16 se adelantó al
+11/09/2023. No hay un servicio externo de soporte extendido configurado aquí.
+Mejora: bases y herramientas mantenidas, política de actualización y versiones/
+digests reproducibles. Node se usa en construcción; el runtime final es Debian,
+por lo que no se atribuye al contenedor final la ejecución de un servidor Node.
+Fuentes: https://www.debian.org/News/2024/20240615
+https://nodejs.org/en/blog/announcements/nodejs16-eol
+
+R053 [P1][H/C] El nightly flotante entra en conflicto con dependencias antiguas.
+Ubicación: Dockerfile:2-6; backend/rust-toolchain:1;
+backend/src/main.rs:1; backend/Cargo.lock:1582-1590.
+Problema: se instala el nightly del día, no Rust 1.64 de la base ni una versión
+fijada. El lock contiene time 0.3.17, anterior a la corrección del fallo de
+inferencia con Rust 1.80+. Es una incompatibilidad conocida aplicable al stack;
+no se ha completado la compilación local para enumerar todos sus fallos actuales.
+Mejora: actualizar dependencias/toolchain juntos, preferir estable si ya permite
+el código necesario, fijar versión y compilar con --locked en un entorno limpio.
+Cargo sí utiliza Cargo.lock por defecto; no se afirma que lo esté ignorando.
+Fuente: https://github.com/rust-lang/rust/issues/127343
+
+R054 [P1][H/C] Docker ignora el único lockfile del frontend y usa etiquetas next.
+Ubicación: Dockerfile:11-12; frontend/package.json:15-16;
+frontend/pnpm-lock.yaml:1-60.
+Problema: solo existe pnpm-lock.yaml, pero Docker busca package-lock.json y usa
+npm install. Resuelve otro árbol; next y rangos abiertos pueden cambiar versión,
+APIs y requisitos de Node entre builds, sin modificar el repositorio.
+Mejora: un gestor y versión declarados, instalación congelada que consuma su
+lockfile, dependencias mantenidas y compatibles, y prueba desde checkout limpio.
+No afirmar que la ausencia del package-lock opcional por sí sola rompe COPY:
+el problema demostrado es que no se reproduce el árbol de pnpm.
+
+R055 [P1][H/C] La clave Rocket entregada en los ejemplos no es válida para release.
+Ubicación: Dockerfile:25; docker-compose.yml:12; readme.md:42-46.
+Problema: Docker deja ROCKET_SECRET_KEY vacía y Compose utiliza un marcador de
+texto que no tiene el formato/material criptográfico requerido. Arrancar sin
+seguir manualmente ese paso de README no proporciona una configuración válida.
+Mejora: exigir un secreto externo válido antes del lanzamiento, guardarlo fuera
+del repo y definir persistencia/rotación. Verificar el arranque real de la RC2 con
+clave ausente, vacía, inválida y válida. El README sí explica cómo generar una;
+la carencia es que el despliegue no valida/proporciona ese requisito de forma segura.
+Referencia 0.5: https://rocket.rs/guide/v0.5/configuration/#secret-key
+
+R056 [P2][H] La imagen final contiene todo el árbol de compilación del backend.
+Ubicación: Dockerfile:28.
+Problema: COPY --from=backend /app/ . incluye fuentes, .env, configuración y
+target completo con artefactos intermedios. Aumenta tamaño, transferencia,
+información expuesta y posibilidades de incorporar material innecesario.
+Mejora: copiar binario release y archivos imprescindibles de forma explícita;
+verificar dependencias dinámicas y permisos en la imagen mínima resultante.
+SQLite bundled no implica que todo el ejecutable sea estático.
+
+R057 [P3][H/C] El contexto Docker puede incluir secretos e historial innecesarios.
+Ubicación: .dockerignore:1-8.
+Problema: no se excluyen .git ni archivos de entorno. Pueden enviarse al builder
+aunque no terminen todos en el runtime; el riesgo aumenta con builders remotos.
+Mejora: contexto mínimo y exclusiones explícitas de credenciales, historial,
+informes y artefactos no necesarios, conservando las plantillas públicas requeridas.
+
+R058 [P2][H/C] La configuración de SQLite y las rutas dependen del directorio actual.
+Ubicación: docker-compose.yml:11; backend/Rocket.toml:2;
+backend/src/main.rs:40,183,193; backend/src/argus.rs:12.
+Problema: DATABASE_URL aparece en Compose, pero el pool lee sqlite_logs desde
+Rocket; cambiar esa variable no cambia por sí solo la URL usada por estas rutas.
+La base, .env y el frontend se localizan con rutas dependientes del cwd. Ejecutar
+el binario desde otro lugar o sin preparar el directorio puede romper el arranque.
+Mejora: una fuente efectiva de configuración, rutas resolubles explícitas y
+preflight de artefactos/directorios/permisos. Compose sí crea el directorio del
+volumen montado; no se denuncia su ausencia como fallo de ese volumen.
+
+R059 [P1][H] No hay pruebas automatizadas de los flujos críticos.
+Ubicación: inventario completo; frontend/package.json:5-12; backend/src.
+Problema: existe una muestra de logs, pero no tests ejecutables de parsing,
+deduplicación, migraciones, autenticación, consultas, SSE ni comportamiento UI.
+Las regresiones de integridad identificadas no tienen una barrera de detección.
+Mejora: pruebas significativas de R001-R019 y de sesión/filtros/reconexión,
+integración con SQLite temporal y un smoke test del contenedor. Incluir estados
+vacíos, eventos de fallo, reinicios y entradas malformadas. No basta probar solo
+el caso feliz ni replicar literalmente la implementación.
+
+R060 [P2][H] La construcción no exige los chequeos disponibles ni hay CI.
+Ubicación: frontend/package.json:5-12; Dockerfile:6,14; inventario sin pipeline.
+Problema: el build ejecuta vite build, pero no svelte-check/lint. Vite transpila
+TypeScript y no sustituye el análisis de tipos. Tampoco hay una validación
+automatizada de Rust, migraciones o imagen antes de distribuir cambios.
+Mejora: CI con instalación congelada, check/lint, formato, compilación/pruebas
+relevantes y smoke test de despliegue. Los chequeos deben fallar antes de publicar.
+El formato Rust actual pasó; no se afirma que el chequeo completo de tipos pase.
+
+R061 [P2][H] El despliegue no comprueba salud real ni reinicia caídas.
+Ubicación: docker-compose.yml:3-17; Dockerfile; backend/src/main.rs:151-155,200-203.
+Problema: no hay healthcheck, readiness ni política de reinicio. /api/status
+solo informa de la sesión, no de SQLite, archivo o monitor. Un proceso vivo con
+la ingesta muerta podría parecer disponible.
+Mejora: estado explícito de ingesta y dependencias, métricas/alertas y recuperación
+apropiada del proceso. Un HEALTHCHECK por sí solo no reinicia contenedores en
+Compose; configurar la política y tratar también fallos de tareas internas.
+
+R062 [P2][H/C] No se acotan recursos del contenedor ni conexiones del servicio.
+Ubicación: docker-compose.yml; backend/src/main.rs:113-127;
+backend/src/db.rs:90-147.
+Problema: faltan límites de memoria/CPU/PIDs y una política comprobada de
+conexiones SSE/concurrencia. Se combinan con consultas amplias y cargas completas.
+Mejora: fijar límites y capacidades a partir de mediciones, timeouts coherentes
+en proxy/servidor y controles de concurrencia. Verificar comportamiento al llegar
+a los límites y asegurar que no compromete al host ni oculta pérdida de datos.
+
+R063 [P1][H/C] No hay backup/restauración verificables del histórico.
+Ubicación: docker-compose.yml:13-20; readme.md:38-50.
+Problema: el volumen aporta persistencia, no copias de seguridad. No se define
+qué hacer al perder/corromper SQLite, borrar el volumen o perder registros rotados.
+El replay del archivo actual no permite reconstruir necesariamente el histórico.
+Mejora: definir RPO/RTO y si SQLite es fuente de verdad o reconstruible; backup
+consistente mediante mecanismos SQLite adecuados, almacenamiento independiente y
+restauración probada. Si se usa WAL, tratar sus archivos de forma correcta.
+
+R064 [P2][H/C] No existe política de retención, tamaño de disco ni datos sensibles.
+Ubicación: migración inicial; backend/src/log.rs; docker-compose.yml:13-15;
+readme.md.
+Problema: logs originales, SQLite y trazas pueden crecer indefinidamente. No se
+especifica cuánto conservar, cómo archivar/borrar ni cómo detectar falta de espacio.
+Mejora: retención según necesidades de auditoría y privacidad, rotación y alertas
+de capacidad, permisos/cifrado del almacenamiento y eliminación controlada. Probar
+disco lleno sin pérdida silenciosa de ingesta. No se emite una conclusión legal.
+
+R065 [P2][H] Faltan observabilidad y procedimientos para incidencias.
+Ubicación: backend/src/log.rs:42,53; backend/src/db.rs:193,202; readme.md.
+Problema: println!/eprintln! no aportan métricas de procesados, rechazados,
+duplicados, retraso de ingesta, pérdidas SSE, errores SQLite o disponibilidad del
+monitor. Tampoco hay guía de diagnóstico y recuperación ante esas situaciones.
+Mejora: logging estructurado, métricas y alertas accionables, con runbook para
+fuente ausente, cambio de permisos, formato no soportado, DB bloqueada y fallos
+de red. El silencio de un share inactivo no debe confundirse con un monitor muerto.
+
+R066 [P2][H/C] No hay proceso de release, actualización y rollback comprobado.
+Ubicación: docker-compose.yml:5; Dockerfile; backend/src/main.rs:43-54,198-199;
+readme.md:48-50.
+Problema: se construye directamente desde el árbol local y las migraciones
+corren al arrancar. No se define promoción de un artefacto probado, compatibilidad
+entre versiones, rollback, backup previo ni coordinación de varias instancias.
+Mejora: artefactos versionados e inmutables, cambios de esquema compatibles y
+ensayo de actualización/restauración. El fallo de una migración debe impedir el
+arranque con diagnóstico; no se propone continuar sobre un esquema incorrecto.
+
+R067 [P2][H/C] Las dependencias requieren actualización y análisis de alcanzabilidad.
+Ubicación: backend/Cargo.toml y Cargo.lock; frontend/package.json y pnpm-lock.yaml.
+Problema: stack antiguo con Rocket/pools RC, Diesel 1.x, Svelte 3 y herramientas
+de 2022, sin proceso de mantenimiento o auditoría. Hay avisos que coinciden con
+versiones resueltas, pero la presencia de una versión no demuestra explotación.
+Mejora: auditoría completa actualizada del árbol real y de la imagen, actualización
+con pruebas y revisión de cada aviso por ruta de ejecución. Registrar excepciones
+justificadas con revisión periódica. Ejemplos verificados, no lista exhaustiva:
+  a) Vite 3.2.5 (pnpm-lock.yaml:60,2216): GHSA-9cwx-2883-4wfx afecta hasta
+     3.2.10. Lectura de archivos al exponer el servidor de desarrollo. Este
+     contenedor sirve un build estático con Rocket, así que ese aviso no implica
+     la misma exposición en el runtime final. Actualizar también el entorno dev.
+     https://github.com/vitejs/vite/security/advisories/GHSA-9cwx-2883-4wfx
+  b) webpki 0.22.0 (Cargo.lock:1914): RUSTSEC-2023-0052, validación de cadenas
+     patológicas; corrección >=0.22.2. Requiere validar certificados no fiables;
+     no hay mTLS ni cliente TLS configurados en este código para demostrarlo.
+     https://rustsec.org/advisories/RUSTSEC-2023-0052.html
+  c) rustls 0.20.7 (Cargo.lock:1331): RUSTSEC-2024-0336 afecta a complete_io.
+     El aviso excluye el uso mediante tokio-rustls que no llama a esa función;
+     no atribuir un DoS remoto a Rocket sin demostrar la ruta afectada.
+     https://rustsec.org/advisories/RUSTSEC-2024-0336.html
+  d) Tokio 1.22.0 (Cargo.lock:1609): RUSTSEC-2025-0023, broadcast con tipos
+     Send pero no Sync. Log utiliza campos Sync; no se ha identificado que este
+     broadcast<Log> cumpla las condiciones del aviso. Actualizar el runtime sin
+     presentar esa coincidencia como corrupción de memoria demostrada aquí.
+     https://rustsec.org/advisories/RUSTSEC-2025-0023.html
+
+R068 [P2][H/C] La configuración Samba no define cobertura de fallos ni compatibilidad.
+Ubicación: readme.md:12-18; backend/src/db.rs:13-25.
+Problema: solo se configuran éxitos; full_audit:failure no aparece y su valor
+por defecto es none. No se declara la versión soportada ni se verifica que las
+operaciones y formatos coincidan. full_audit tampoco sustituye por sí solo la
+auditoría de autenticación fallida de Samba.
+Mejora: definir qué evidencia necesita el producto, configurar fallos relevantes
+y proporcionar ejemplos probados por versión. No prometer detección de intentos
+fallidos de autenticación con este flujo si no se integra la fuente adecuada.
+Fuentes: https://www.samba.org/samba/docs/current/man-html/vfs_full_audit.8.html
+https://lists.samba.org/archive/samba/2017-September/211057.html
+
+R069 [P3][H] La documentación y el contrato API no permiten operar/reproducir el sistema.
+Ubicación: readme.md; backend/src/main.rs:57-179; frontend/package.json.
+Problema: faltan instrucciones nativas de desarrollo, versiones/gestor esperado,
+variables efectivas, significado de filtros/búsqueda, límites, códigos de error,
+configuración HTTPS/proxy SSE, puertos y permisos. Las consultas usan POST sin
+un contrato documentado de lectura, caché y paginación.
+Mejora: guía reproducible de desarrollo y despliegue, referencia de configuración
+y API con ejemplos; probar un checkout/host limpio siguiendo solo la guía.
+Cambiar POST a GET es una decisión de diseño, no una vulnerabilidad por sí misma.
+
+R070 [P3][H] Hay deuda de tipos, dependencias y código auxiliar sin uso claro.
+Ubicación: frontend/src/lib/form.ts; frontend/package.json:25,34,37;
+frontend/src/lib/state.ts:6,46; Event.svelte:5,17;
+backend/src/argus.rs:4,8; backend/Cargo.toml:18-20; .vscode/settings.json:3.
+Problema: conviven dos bibliotecas i18n, un helper de formulario sin consumidores,
+tipos amplios/supresiones TypeScript, campos de configuración sin uso y soporte
+de dos pools SQLite aunque el servicio usa Diesel. La configuración de depuración
+es específica de Windows y el backend requiere pasos implícitos para ejecutarse.
+Mejora: eliminar piezas sin consumidores tras verificarlo, reducir dependencias,
+tipar errores/resultados, mantener una arquitectura clara y entorno reproducible.
+No se exige reescribir el proyecto ni cambiar de framework para producirlo.
+
+R071 [P3][H/C] No se explicitan licencia ni condiciones de distribución.
+Ubicación: raíz del repositorio e inventario de archivos.
+Problema: no hay LICENSE ni inventario de licencias de dependencias/recursos.
+Mejora: aclarar licencia del código y revisar avisos necesarios si se distribuye
+el producto o su imagen. Es una cuestión de preparación de distribución; no se
+presenta como un bloqueo técnico de un despliegue interno ni como asesoría legal.
+
+6. ORDEN PROPUESTO PARA ABORDAR EL TRABAJO
+
+Primero, proteger integridad y acceso:
+- R001-R007, R012 y R013: no perder eventos, soportar una instalación vacía y
+  limitar trabajo. Mantener la evidencia original necesaria para comprobarlo.
+- R021-R030: eliminar valores de prueba, proteger transporte/host y hacer real
+  la terminación de sesiones y streams.
+- R035-R048: garantizar que la vista corresponde a los filtros, el histórico
+  y la sesión vigentes, sin pérdidas silenciosas ni crecimiento descontrolado.
+
+Después, establecer un artefacto y despliegue repetibles:
+- R052-R060 y R067: plataforma mantenida, versiones fijadas, instalación
+  congelada y comprobaciones automatizadas de integridad y flujos críticos.
+- R008-R020 y R061-R066: recuperación de la ingesta, capacidad, salud,
+  persistencia, restauración y procedimiento de actualización.
+
+Finalmente, completar experiencia y documentación:
+- R049-R051, R068-R071 y requisitos de trazabilidad/cobertura acordados.
+- Las mejoras condicionadas al alcance deben resolverse con una decisión
+  explícita y comprobable; no todas requieren añadir una funcionalidad nueva.
+
+7. PRUEBAS DE ACEPTACIÓN RECOMENDADAS ANTES DE PRODUCCIÓN
+
+1) Checkout limpio: construir siempre el mismo árbol con los mismos lockfiles;
+   arrancar release y comprobar assets, migraciones y configuración válida.
+2) Base vacía: login y dashboard muestran un estado vacío útil sin 500 ni loader
+   infinito; el primer evento aparece correctamente.
+3) Corpus Samba: operaciones configuradas, fallos, usuarios con dominio y signos,
+   rutas especiales, renombrados, máscaras altas y timestamps fraccionarios.
+4) Identidad: acciones iguales legítimas se conservan; releer el mismo origen
+   no duplica; reiniciar y rotar no pierde registros.
+5) Resiliencia: matar tail, retirar permisos, introducir bytes no UTF-8, bloquear
+   SQLite y llenar el disco; detectar, alertar y recuperar sin ingesta silenciosa.
+6) Acceso: credenciales inválidas, límites de intentos, cookies vencidas y
+   reutilizadas tras logout/cambio de contraseña; cerrar también SSE existente.
+7) Consistencia UI: filtros rápidos con respuestas desordenadas, eventos ajenos
+   al filtro, snapshot/SSE simultáneos y opciones nuevas sin cambiar la selección.
+8) Reconexión: ráfagas, cliente lento y cortes; comparar los IDs persistidos y
+   mostrados tras recuperar, sin huecos ni duplicados.
+9) Capacidad: consultas/histórico/retención con volumen representativo y sesiones
+   largas; medir memoria, CPU, latencia, conexiones y tiempo de recuperación.
+10) Operación: HTTPS/cookies/cabeceras/proxy SSE, docker stop, despliegue de una
+    nueva versión, rollback compatible y restauración en un entorno vacío.
+11) Usabilidad: teclado, móvil, zoom, lector de pantalla, cambio de idioma,
+    desconexión y periodos sin registros, sin ocultar el histórico disponible.
+
+8. VERIFICACIÓN REALIZADA Y LIMITACIONES
+
+Ejecutado con resultado satisfactorio:
+- cargo fmt --all -- --check: correcto; solo formato, no compilación.
+- docker compose config --quiet: configuración sintácticamente válida. Docker
+  advirtió que la propiedad version está obsoleta; su retirada es mantenimiento
+  menor y no un bloqueo de despliegue.
+- Parseo de JSON de datos/manifiesto frontend y YAML de Compose/lockfile: correcto.
+  tsconfig y configuración del editor contienen comentarios y no se trataron
+  como JSON estricto. Cargo.lock se leyó como TOML.
+- Migraciones up/down ejecutadas sobre SQLite en memoria: correctas en el caso
+  básico. Comprobados tabla vacía, falta de índices, SCAN y LIMIT negativo.
+- Regex extraída de db.rs y ejecutada como expresión equivalente con re.VERBOSE
+  en Python: 26/27 líneas aceptadas y casos sintéticos descritos arriba. No se
+  ha ejecutado parse_line en Rust; diferencias de motor/capturas requieren los
+  futuros tests del backend. La simulación no demuestra tipos ni inserción Rust.
+- Condición OR de deduplicación ejercitada con eventos distintos sintéticos:
+  se considera duplicado. No se ha alterado la muestra del repositorio.
+- Cuerpos reales de getLatestLogs y getLog ejercitados con Node y dependencias
+  simuladas: comprobados retorno invertido respecto al llamador y respuesta
+  antigua que sobrescribe el filtro reciente. No equivalen a un test Svelte E2E.
+
+Bloqueado por el entorno, sin conclusión de éxito/fallo del código completo:
+- cargo check --locked --offline: terminó con error porque la caché no tiene
+  diesel. No se descargaron dependencias ni se modificó Cargo.lock.
+- npm run check: svelte-kit no está instalado. No se instalaron paquetes ni se
+  generó un package-lock.json. No se ejecutaron build/lint frontend completos.
+- Docker: el cliente valida Compose, pero el acceso al socket del motor fue
+  denegado. No se construyó ni arrancó la imagen y no se midieron sus headers,
+  tamaño, librerías, permisos efectivos o comportamiento al detenerse.
+
+Interpretación de seguridad:
+- Hay guards Admin en las rutas de datos; API_KEY sin uso no significa acceso
+  anónimo. Las cookies son privadas/cifradas por Rocket, no simples cookies JSON
+  que el cliente pueda editar para autenticarse.
+- Diesel construye las consultas con su API tipada y tail se lanza sin shell;
+  no se ha identificado una inyección SQL o de shell en esas rutas por inspección.
+- No se atribuyen avisos de seguridad de dependencias a rutas no alcanzables.
+  Falta ejecutar un escáner actualizado completo sobre dependencias e imagen.
+- Los pánicos de migración que impiden arrancar con esquema incorrecto no se
+  consideran por sí mismos un fallo; los pánicos no supervisados de ingesta sí.
+- Las recomendaciones no son cambios realizados ni una certificación de ausencia
+  de otros defectos. Las pruebas pendientes deben cerrar los límites indicados.
+
+9. INVENTARIO DE ARCHIVOS ORIGINALES REVISADOS
+Se incluye código propio completo, configuración, muestras y metadatos. Los
+binarios estáticos se identificaron como recursos; no tienen código de aplicación.
+Las dependencias se revisaron mediante sus manifiestos/versiones, no línea por
+línea de su implementación. El .env se inspeccionó sin volcar valores.
+
+01. .dockerignore
+02. .gitignore
+03. .vscode/launch.json
+04. .vscode/settings.json
+05. Dockerfile
+06. backend/.env
+07. backend/.ignore
+08. backend/Cargo.lock
+09. backend/Cargo.toml
+10. backend/Rocket.toml
+11. backend/diesel.toml
+12. backend/migrations/.gitkeep
+13. backend/migrations/2022-09-02-192116_init/down.sql
+14. backend/migrations/2022-09-02-192116_init/up.sql
+15. backend/rust-toolchain
+16. backend/sandbox/test.log
+17. backend/src/argus.rs
+18. backend/src/db.rs
+19. backend/src/guards.rs
+20. backend/src/log.rs
+21. backend/src/main.rs
+22. backend/src/models.rs
+23. backend/src/schema.rs
+24. docker-compose.yml
+25. frontend/.eslintignore
+26. frontend/.eslintrc.cjs
+27. frontend/.gitignore
+28. frontend/.npmrc
+29. frontend/.prettierignore
+30. frontend/.prettierrc
+31. frontend/.vscode/settings.json
+32. frontend/package.json
+33. frontend/pnpm-lock.yaml
+34. frontend/postcss.config.cjs
+35. frontend/src/app.d.ts
+36. frontend/src/app.html
+37. frontend/src/app.postcss
+38. frontend/src/app.scss
+39. frontend/src/lib/Components/Event.svelte
+40. frontend/src/lib/Components/FilterPicker.svelte
+41. frontend/src/lib/Components/Navbar.svelte
+42. frontend/src/lib/Loader.svelte
+43. frontend/src/lib/api.ts
+44. frontend/src/lib/filterState.ts
+45. frontend/src/lib/form.ts
+46. frontend/src/lib/logStore.ts
+47. frontend/src/lib/sse.ts
+48. frontend/src/lib/state.ts
+49. frontend/src/lib/translations/en.json
+50. frontend/src/lib/translations/es.json
+51. frontend/src/lib/translations/eu.json
+52. frontend/src/lib/translations/index.ts
+53. frontend/src/lib/translations/lang.json
+54. frontend/src/routes/+layout.svelte
+55. frontend/src/routes/+layout.ts
+56. frontend/src/routes/+page.svelte
+57. frontend/src/routes/dashboard/+layout.svelte
+58. frontend/src/routes/dashboard/+page.svelte
+59. frontend/src/routes/login/+page.svelte
+60. frontend/src/variables.scss
+61. frontend/static/favicon.png
+62. frontend/static/icons/right-arrow.svg
+63. frontend/svelte.config.js
+64. frontend/tailwind.config.cjs
+65. frontend/tsconfig.json
+66. frontend/vite.config.js
+67. readme.md

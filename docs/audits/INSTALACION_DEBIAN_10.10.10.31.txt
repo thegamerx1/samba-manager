@@ -1,0 +1,471 @@
+INSTALACIÓN Y VALIDACIÓN REAL EN DEBIAN — SAMBA-MANAGER
+Fecha: 4 de diciembre de 2026, Europe/Madrid
+Última inspección del servidor: 23:07, aproximadamente
+Servidor: 10.10.10.31
+Revisión instalada: b85dce202af27605a69ef570bc8351090a96b3e9
+
+RESULTADO
+
+El proyecto está instalado y responde en:
+http://10.10.10.31:8000
+
+Es una instalación de VALIDACIÓN, no una versión lista para producción. La
+receta original falla por dos bloqueos independientes de construcción. Se ha
+conseguido ejecutar el código original usando una receta de compatibilidad
+separada, sin modificar sus fuentes ni lockfiles.
+
+La documentación actual NO es suficiente para reproducir una instalación
+funcional en este Debian. Además de los requisitos omitidos, hay defectos del
+programa confirmados mediante peticiones HTTP, SSE, registros controlados y
+operaciones SMB reales. Los detalles y evidencias están en este documento.
+
+Este informe complementa AUDITORIA_PRODUCCION.txt. Actualiza los límites de
+verificación de aquella revisión: ahora sí se han compilado y ejecutado el
+programa y sus comprobaciones en el servidor. No todos los 71 hallazgos de la
+auditoría anterior se han sometido a una prueba dinámica.
+
+1. ACCESO Y ESTADO QUE QUEDA INSTALADO
+
+Aplicación:
+- URL: http://10.10.10.31:8000
+- Usuario de aplicación: admin.
+- Contraseña y clave Rocket: generadas aleatoriamente EN EL SERVIDOR.
+- Archivo de credenciales: /home/debian/samba-manager-install/runtime.env
+- Permisos comprobados: 0600, propietario debian:debian.
+- No se ha reutilizado la contraseña SSH como contraseña de la aplicación.
+- No se incluyen valores de secretos en este informe ni se han descargado.
+
+Ubicaciones:
+- Código original: /home/debian/samba-manager
+- Receta y configuración de validación: /home/debian/samba-manager-install
+- Dockerfile usado: /home/debian/samba-manager-install/Dockerfile.compat
+- Compose usado: /home/debian/samba-manager-install/compose.compat.yml
+- Logs de construcción/pruebas: /home/debian/samba-manager-install/logs
+- Copia de este informe: /home/debian/samba-manager-install/INSTALACION_DEBIAN_10.10.10.31.txt
+- Fuente de auditoría: /var/log/samba/audit.log
+- Configuración añadida: /etc/rsyslog.d/51-samba-manager.conf
+- Volumen SQLite: samba-manager-validation_database
+- Contenedor: samba-manager-validation-sambalogviewer-1
+- Imagen: samba-manager-validation:b85dce2
+- Digest observado:
+  sha256:d25fcbc52b2315383ab3fa4e2acf2a9cc125a45abf5b904afc421ca0102b6135
+- Tamaño de la imagen de validación: 175.935.486 bytes, aproximadamente 176 MB.
+
+Datos de validación:
+- SQLite terminó con 74 filas procedentes de estas pruebas.
+- PRAGMA integrity_check devolvió ok.
+- Backup consistente: /home/debian/samba-manager-install/backup/validation-backup.sqlite
+- El backup tiene 74 filas y su comprobación de integridad devolvió ok.
+- El directorio de backup es accesible para root. No hay un backup programado ni
+  se ha demostrado una restauración operativa completa desde un host perdido.
+
+Servicios del host:
+- Docker, rsyslog, smbd y nmbd quedaron activos.
+- smbd/nmbd fueron activados por la instalación de sus paquetes.
+- Samba conserva los recursos predeterminados [homes], [printers] y [print$].
+  No se ha elegido ni instrumentado un recurso de datos real del usuario.
+- El recurso SMB de prueba, accesible solo en localhost:1445, se retiró al acabar.
+- Se retiraron los contenedores/volúmenes desechables de base vacía y rotación.
+- Puertos de la aplicación: 10.10.10.31:8000, sin HTTPS.
+- Samba de sistema escucha en TCP 139/445 y UDP 137/138. Es necesario decidir
+  su configuración y acceso de red antes de usarlo con recursos reales.
+
+2. ENTORNO INICIAL Y ACCIONES REALIZADAS
+
+Entorno observado:
+- Debian GNU/Linux 13, trixie, DEBIAN_VERSION_FULL=13.8, x86_64.
+- 4 CPU. La RAM observada pasó de 1,9 GiB al inicio a 7,7 GiB durante las pruebas;
+  no se ha modificado la asignación de memoria desde esta instalación.
+- Disco de 30 GB: unos 23 GB libres inicialmente y 17 GB al finalizar.
+- Sin swap.
+- Docker Engine Community 29.10.1 y Compose v5.8.1 ya estaban instalados.
+- No había contenedores existentes ni una instalación previa en el destino.
+- Samba, sus módulos VFS, rsyslog y smbclient no estaban instalados.
+- El usuario debian no pertenece a sudoers. Se utilizó su - tras la indicación
+  explícita del usuario. No se modificaron sudoers ni las contraseñas del host.
+
+Requisitos instalados como root:
+  apt-get update
+  apt-get install -y --no-install-recommends \
+    samba samba-vfs-modules smbclient rsyslog sqlite3
+
+Versiones resultantes relevantes:
+- Samba/smbclient/samba-vfs-modules: 4.22.11, paquetes Debian.
+- rsyslog: 8.2504.0, paquete Debian.
+- SQLite CLI: 3.46.1.
+
+No se ejecutó el script get.docker.com, porque Docker ya funcionaba. Por tanto,
+no se ha validado la instalación de Docker descrita en el README sobre un host
+sin Docker; sí se ha usado y comprobado el Docker existente.
+
+Transferencia y conservación del código:
+- Se preparó un paquete a partir de la revisión Git indicada.
+- Se excluyeron backend/.env y backend/sandbox/test.log para no transferir
+  archivos de entorno ni datos de muestra innecesarios.
+- Se transfirieron 65 archivos originales. Las carpetas adicionales de despliegue
+  y pruebas están fuera del directorio de fuentes.
+- Una comparación final contra el paquete verificó los 65 archivos sin diferencias.
+- Dockerfile, Compose original, Cargo.toml, Cargo.lock, package.json y
+  pnpm-lock.yaml del proyecto permanecen sin modificar.
+- SHA256 del paquete transferido:
+  7d9a26db5a6693c4bbc9e0813af038bc9e4865f959b5351b13bcbff94bae72c4
+
+3. BLOQUEOS DE LA INSTALACIÓN ORIGINAL
+
+I01 [P1] La construcción original del frontend falla con ERESOLVE.
+Paso: construir el Compose original, que ejecuta npm install en Dockerfile:12.
+Resultado: exit 1, unable to resolve dependency tree.
+Detalle observado:
+- El proyecto pide svelte ^3.53.1; npm encuentra Svelte 3.59.2.
+- @sveltejs/kit next se resuelve a 3.0.0-next.32.
+- @sveltejs/vite-plugin-svelte 7.3.3 exige Svelte ^5.46.4.
+El único lockfile del repositorio es el de pnpm y npm no lo consume.
+No se utilizó --force ni --legacy-peer-deps para ocultar el conflicto.
+Evidencia: logs/original-build.log. Confirma R054 de la auditoría anterior.
+
+I02 [P1] La construcción original del backend falla por proc-macro2.
+Paso: docker build --target backend . con el Dockerfile original.
+Resultado: exit 101 al ejecutar cargo build --release.
+Error concreto:
+  error[E0635]: unknown feature proc_macro_span_shrink
+  proc-macro2-1.0.47/src/lib.rs:92
+El nightly flotante ya no admite esa característica de la dependencia antigua.
+También se probó nightly-2024-04-01 en una receta separada: falló igual.
+Evidencia: logs/original-backend.log y logs/compat-full.log.
+Confirma la incompatibilidad del stack con un nightly arbitrario, R053. No se
+afirma haber alcanzado ni reproducido el posible fallo posterior de time: este
+es el primer error real que impide completar la receta actual.
+
+I03 [P1] La clave Rocket de ejemplo impide arrancar el programa en release.
+Prueba con el binario compilado y ROCKET_SECRET_KEY=secret_key_here.
+Resultado: exit 101 y error de extracción de configuración:
+  invalid length 15, expected 44 or 88 for base64, 64 for hex
+El README sí ordena generar una clave, pero el despliegue depende de ese paso
+manual y no valida sus requisitos antes de construir/arrancar.
+Evidencia: logs/invalid-secret.log. Confirma R055 con Rocket 0.5.0-rc.2 real.
+
+I04 [P2] El usuario/grupo syslog:adm del README no existe en este host.
+Prueba tras instalar rsyslog: chown syslog:adm sobre un archivo temporal.
+Resultado: chown: invalid user: 'syslog:adm'.
+Se utilizó root:adm y modo 0640 para audit.log; directorio root:adm 0750. El
+contenedor funciona con UID 1000 y GID 4, que coincide con adm en este host.
+No se creó un usuario syslog artificial para copiar la receta de otra distribución.
+Estos propietarios/permisos se han verificado aquí, no son una regla universal.
+
+4. ADAPTACIÓN USADA PARA CONSEGUIR LA INSTALACIÓN
+
+Los siguientes cambios pertenecen exclusivamente a archivos nuevos de despliegue
+en /home/debian/samba-manager-install; no son cambios del código del proyecto.
+
+Backend:
+- Se fijó RUSTUP_TOOLCHAIN=nightly-2022-12-01 para que prevalezca sobre el
+  rust-toolchain del proyecto, que contiene solamente nightly.
+- Rust verificado: 1.67.0-nightly, c97b539e4, 2022-11-30.
+- Compilación: cargo -Z sparse-registry build --locked --release.
+- Índice sparse para evitar descargar todo el índice Git con ese Cargo antiguo.
+- CARGO_BUILD_JOBS=2.
+- La compilación release terminó correctamente en 3 minutos y 26 segundos.
+- cargo -Z sparse-registry test --locked --release terminó con éxito, ejecutando
+  CERO pruebas: el resultado no aporta cobertura de comportamiento del backend.
+
+Frontend:
+- Node 16 del builder original, pnpm 7.18.2.
+- pnpm install --frozen-lockfile y pnpm run build.
+- Se respetaron las versiones y los hashes del pnpm-lock.yaml original.
+- Build estático generado correctamente.
+- Se ejecutaron svelte-check y ESLint sin modificar archivos; resultados abajo.
+
+Runtime:
+- Debian trixie-slim, binario release y frontend estático.
+- Se copiaron el ejecutable, Rocket.toml y los archivos necesarios, no todo target.
+- ldd resolvió todas las bibliotecas dinámicas necesarias.
+- Usuario 1000:4; logs montados en solo lectura y base de datos en volumen propio.
+- Filesystem del contenedor de solo lectura, /tmp temporal, capabilities retiradas
+  y no-new-privileges. Restart unless-stopped y límites de memoria/CPU/PIDs.
+- Puerto de aplicación 8000, publicado solo en la IP 10.10.10.31.
+- Credenciales aleatorias de aplicación y clave Rocket generadas en el servidor.
+- Se añadió un healthcheck HTTP de disponibilidad del proceso. NO mide la salud
+  real de la ingesta, como demuestra I12.
+
+Esta adaptación permite inspeccionar el producto existente. No soluciona la deuda
+de dependencias: Node 16 y el compilador de 2022 siguen siendo herramientas
+antiguas de construcción. Hay que actualizar el stack y su receta mantenida
+antes de considerar el resultado una distribución de producción.
+
+5. RESULTADOS FUNCIONALES Y FALLOS REPRODUCIDOS
+
+Comprobaciones HTTP básicas:
+- GET / y /login/ y /dashboard/: 200.
+- Acceso a / y /api/status desde fuera del servidor: 200.
+- GET /api/status sin sesión: 200 con logged_in=false.
+- POST /api/log sin sesión: 401.
+- GET /api/sse sin sesión: 401.
+- Login incorrecto: 401. Login correcto: 204.
+- Consulta de logs y filtros con base no vacía y sesión válida: 200.
+- SSE autenticado: 200 y recepción de datos.
+- Logout: 303.
+Estas comprobaciones no sustituyen una prueba de navegación con un navegador
+real. No se ha automatizado visualmente el frontend ni su accesibilidad.
+
+I05 [P1] Los filtros fallan con una base nueva sin registros.
+Instancia aislada con volumen vacío y archivo de auditoría vacío.
+Resultado: /api/log devuelve 200 y /api/filters devuelve 500.
+/api/status sigue devolviendo 200 después del fallo.
+Confirma R012. Es un caso normal de primera instalación y bloquea la inicialización
+del panel que espera los filtros.
+
+I06 [P1] La deduplicación pierde eventos distintos.
+Se introdujeron dos renameat controlados con mismo origen y segundo, pero
+destinos diferentes. Resultado: solo una fila almacenada.
+Confirma R001-R002. La adaptación de despliegue no corrige este defecto.
+
+I07 [P2] count negativo evita el límite de consulta.
+Se generó un conjunto identificado de 61 registros.
+- Consulta normal: 50 filas.
+- Misma consulta con count=-1: 61 filas.
+Confirma R013 mediante API real, no solamente una simulación SQLite.
+
+I08 [P2] La búsqueda da falsos negativos sobre el histórico.
+El mismo conjunto tenía la única coincidencia en su registro más antiguo.
+- Búsqueda con count por defecto: 0 coincidencias.
+- Misma búsqueda con count=-1: 1 coincidencia.
+Confirma R015: la búsqueda actúa después de limitar el conjunto, no sobre todo
+el histórico que la interfaz podría hacer creer que está consultando.
+
+I09 [P1] Una cookie copiada sigue autorizando tras logout.
+Se inició sesión, se conservó la cookie, se ejecutó logout y se volvió a consultar
+/api/log utilizando esa copia. Resultado: 200.
+Confirma R028. El borrado de la cookie del navegador no revoca la sesión en servidor.
+No se han exportado ni incluido valores de cookies en las evidencias del informe.
+
+I10 [P1] Un SSE abierto sigue entregando datos después de logout.
+Se abrió el stream autenticado, se ejecutó logout y se generó un evento nuevo.
+La conexión existente recibió el nuevo evento.
+Confirma R029: la comprobación inicial de Admin no establece revocación del stream.
+
+I11 [P2] Protección de cookies y cabeceras: parte está presente por defecto.
+Resultado real en el despliegue HTTP de validación:
+- Cookie: HttpOnly presente, SameSite=Strict presente, Secure ausente.
+- X-Frame-Options: SAMEORIGIN.
+- X-Content-Type-Options: nosniff.
+- Sin Cache-Control explícito en la respuesta de logs examinada.
+- Sin Content-Security-Policy ni Strict-Transport-Security en esa respuesta.
+Rocket Shield aporta protecciones automáticamente. No es correcto afirmar que
+no existe HttpOnly, SameSite o protección frente a embedding. Queda pendiente
+HTTPS y la política final de cookies/caché/CSP; no se ha probado un proxy TLS.
+
+I12 [P1] Un error de UTF-8 mata la ingesta y el contenedor sigue healthy.
+Se hizo exclusivamente en la instancia desechable de base vacía:
+1) Se añadió una línea con el byte 0xff.
+2) Después se añadió una línea válida.
+3) El monitor entró en pánico en src/log.rs:46 con InvalidData:
+   stream did not contain valid UTF-8.
+4) tail acabó con SIGPIPE y su otra tarea también entró en pánico.
+5) La línea válida posterior no se almacenó: 0 filas.
+6) /api/status continuó en 200 y Docker indicó healthy.
+Confirma R007-R009 y R061. La salud HTTP del proceso no demuestra que se estén
+recogiendo registros. La instancia instalada no recibió este dato corrupto.
+
+6. INTEGRACIÓN CON SAMBA Y RSYSLOG
+
+Se configuró rsyslog con el mismo formato timestamp RFC3339 + mensaje del README,
+usando el nombre de plantilla SambaManagerAudit para no utilizar uno genérico.
+rsyslogd -N1 validó la configuración y se reinició el servicio. logger confirmó
+que LOCAL5 llega a /var/log/samba/audit.log con el formato esperado.
+
+Se creó un recurso aislado validation con Samba, exclusivamente en 127.0.0.1:1445,
+usando un directorio dedicado de pruebas. No se habilitó un recurso guest remoto
+ni se eligió una carpeta real de datos del usuario.
+
+Se probaron: conectar, listar, crear directorio, subir archivo, descargarlo,
+comparar contenido, renombrar, borrar archivo y borrar directorio. El contenido
+descargado coincidió con el original. Las operaciones de la lista del README
+fueron aceptadas por Samba 4.22.11; no se observó un nombre de operación inválido.
+
+I13 [P1/P2] El formato real confirma las pérdidas de cobertura del parser.
+De 18 eventos SMB generados por las pruebas:
+- La expresión equivalente al parser acepta 14.
+- Rechaza 2 connect y 2 disconnect, cuyo FILE es el nombre validation, no una
+  ruta absoluta. Samba sí los genera correctamente; los pierde el importador.
+- En SQLite quedaron 9 filas de acciones sobre el directorio de prueba:
+  4 create_file, 1 mkdirat, 2 renameat y 2 unlinkat.
+La diferencia adicional entre entradas de fichero aceptables y filas almacenadas
+es compatible con la deduplicación defectuosa demostrada por separado en I06.
+No se atribuye toda la diferencia únicamente al parser.
+Confirma R001, R003 y la incoherencia entre cobertura anunciada y almacenada.
+
+Cobertura pendiente:
+- La lista configurada solo solicita éxitos, como en el README.
+- No se ha añadido auditoría de autenticación fallida de Samba.
+- No se ha configurado full_audit en los shares de sistema predeterminados ni
+  se ha elegido un share real. El fichero de configuración del recurso de
+  prueba queda conservado como ejemplo en smb-readme-test.conf, pero su proceso
+  ya no está en marcha.
+- Hay que elegir recurso, usuarios, permisos y cobertura de fallos antes de
+  convertir esta demostración en una fuente real de auditoría.
+
+7. PERSISTENCIA, PARADAS, ROTACIÓN Y BACKUP
+
+Persistencia comprobada:
+- Antes de parar el visor: 73 filas.
+- Se escribió un evento de prueba mientras estaba parado.
+- Tras arrancar: 74 filas; el evento de la parada aparece una vez.
+- Tras recrear el contenedor con el mismo volumen: siguen 74 filas.
+- No se detectaron duplicados adicionales en ese recorrido concreto de replay.
+Esto valida el volumen y el caso de parada sin rotación, no todos los escenarios
+de recuperación posibles ni la corrección de la identidad de eventos.
+
+I14 [P1/P2] Rotar durante una parada deja eventos sin importar.
+Prueba en un contenedor, volumen y directorio de logs desechables, sin mover
+/var/log/samba/audit.log del host ni detener el visor instalado:
+1) Se ingiere el evento inicial.
+2) Se detiene la instancia de prueba.
+3) Se escribe otro evento en el fichero antiguo y se rota ese fichero.
+4) Se crea el fichero nuevo con un tercer evento y se arranca la instancia.
+Resultado: el evento pendiente del fichero antiguo tiene 0 filas; el del nuevo,
+1 fila. El monitor solo reabre el nombre actual y no recupera los rotados.
+Confirma R010. La evidencia original queda en el directorio de prueba conservado;
+el volumen desechable se retiró tras medir el resultado.
+
+Seguimiento de rotación en vivo:
+- Una primera prueba con creación y posterior cambio de propietario no incorporó
+  el evento nuevo dentro de una espera de 7 segundos. Se consideró insuficiente
+  para concluir una pérdida permanente o asignarle una causa concreta.
+- Se repitió con el nuevo archivo preparado con sus permisos definitivos antes
+  de sustituirlo. Se detectó el reemplazo y el evento se almacenó en 0,5 segundos.
+- Por tanto, -F sí siguió el reemplazo en la prueba controlada. Falta validar la
+  receta final de logrotate, permisos y carga reales; no se declara que cualquier
+  rotación falle ni que este ensayo cubra copytruncate.
+
+Backup:
+- Se usó .backup de SQLite sobre la base instalada sin pararla.
+- Se verificaron integridad y número de filas de la copia.
+- No hay retención/programación de backups, alertas ni prueba completa de
+  recuperación del servicio desde una máquina nueva. R063-R066 siguen pendientes.
+
+8. CHEQUEOS DEL FRONTEND Y COSTE DE CONSTRUCCIÓN
+
+Resultados reales con el lockfile de pnpm:
+- pnpm run build: correcto.
+- pnpm run check: 0 errores, 16 advertencias y 3 sugerencias.
+- Las advertencias son principalmente @apply no reconocido por el analizador
+  SCSS; hay sugerencias de tipos y variables sin uso. No se cuentan como fallos
+  de ejecución ni como errores TypeScript confirmados.
+- ESLint: 9 errores y 2 advertencias; no se ejecutó --fix.
+- Ejemplos: @ts-ignore, prefer-const, tipo String y anotaciones redundantes;
+  advertencias por any y una variable sin uso.
+- El chunk de dashboard generado mide aproximadamente 1.138 KiB minificado,
+  166,79 KiB gzip, y Vite advierte del tamaño superior a 500 KiB.
+  Es una señal de rendimiento a revisar, no un fallo de arranque.
+- La compilación Rust con los archivos actuales ejecuta 0 tests automatizados.
+
+Los logs completos están en frontend-diagnostics.log, compat-frontend.log y
+compat-full-2022.log. Las salidas del chequeo también se conservaron dentro de
+/app/diagnostics de la imagen de validación.
+
+9. QUÉ LE FALTA A LA DOCUMENTACIÓN DE INSTALACIÓN
+
+Omisiones demostradas o visibles que impiden una guía suficiente:
+1) Cómo obtener el repositorio y en qué directorio ejecutar los comandos.
+2) Debian/arquitecturas soportados y versiones concretas de herramientas.
+3) Requisitos: Samba, módulos VFS, rsyslog, cliente de pruebas y herramientas.
+4) Qué pasos necesitan root; en este host sudo no funciona y se usó su -.
+5) Cómo comprobar Docker/Compose existentes antes de reinstalarlos.
+6) Corregir la construcción: gestor/lockfile del frontend y toolchain Rust
+   compatibles. Con los archivos actuales el README no llega a una imagen.
+7) Configuración obligatoria, credenciales nuevas y clave Rocket válida.
+8) Propietario/grupo de logs según distribución: syslog:adm no sirve aquí.
+9) Crear directorios/archivos y explicar permisos de lectura para el contenedor.
+10) Definir un recurso Samba real: path, usuarios, autorización y permisos.
+11) Indicar testparm, rsyslogd -N1, activación/recarga de los servicios y pruebas
+    separadas de logger, SMB, archivo, SQLite, API e interfaz.
+12) Describir el formato realmente soportado y las operaciones que se descartan;
+    no prometer conexiones si no se importan connect/disconnect.
+13) Indicar la URL, puertos y validación posterior al arranque; revisar HTTP,
+    autenticación, logs del contenedor y estado inicial con tabla vacía.
+14) Explicar qué configuración usa Rocket: DATABASE_URL en Compose no sustituye
+    automáticamente a default.databases.sqlite_logs.url de Rocket.toml.
+15) Distinguir liveness HTTP de readiness de la ingesta; healthy puede ser falso
+    desde el punto de vista de recogida de registros.
+16) Incluir rotación, pérdidas durante paradas, retención, capacidad y recuperación.
+17) Backups, restauración, actualización y rollback sin borrar el volumen.
+18) HTTPS, proxy SSE, atributos de cookie y alcance de puertos/firewall.
+19) Aclarar API_KEY: se configura, pero el código actual no la utiliza para
+    autenticar las rutas. No introducirla como control de acceso inexistente.
+20) Distinguir una instalación de demostración de una configuración de producción,
+    y listar requisitos/limitaciones pendientes.
+
+No basta con añadir un par de comandos al README: hay bloqueos reales de build
+y fallos de integridad/autenticación del programa que también deben corregirse.
+
+10. COMANDOS PARA GESTIONAR ESTA INSTALACIÓN CONCRETA
+
+Acceso al host y privilegios:
+  ssh debian@10.10.10.31
+  su -
+
+Los siguientes comandos se ejecutan como root en el servidor. Las contraseñas se
+introducen cuando SSH/su las solicitan; no se recomienda pegarlas en scripts.
+
+Estado:
+  docker compose -f /home/debian/samba-manager-install/compose.compat.yml ps
+
+Logs:
+  docker compose -f /home/debian/samba-manager-install/compose.compat.yml logs --tail=100
+
+Reiniciar:
+  docker compose -f /home/debian/samba-manager-install/compose.compat.yml restart
+
+Parar:
+  docker compose -f /home/debian/samba-manager-install/compose.compat.yml stop
+
+Arrancar sin reconstruir:
+  docker compose -f /home/debian/samba-manager-install/compose.compat.yml up -d --no-build
+
+Reconstruir la receta de validación que ha funcionado:
+  docker compose -f /home/debian/samba-manager-install/compose.compat.yml build
+  docker compose -f /home/debian/samba-manager-install/compose.compat.yml up -d
+
+Consultar las credenciales de aplicación desde el propio servidor:
+  cat /home/debian/samba-manager-install/runtime.env
+Ese archivo puede leerlo debian o root. No publicarlo ni adjuntarlo a incidencias.
+
+Comprobar el endpoint público de estado:
+  curl -fsS http://10.10.10.31:8000/api/status
+Devuelve el estado de sesión; no acredita que el monitor esté vivo.
+
+Para conservar datos, no usar down -v ni borrar el volumen. Esto es una indicación
+operativa; no se han ejecutado esas acciones sobre la base instalada.
+
+El comando docker compose up del directorio de fuentes sigue apuntando a la
+receta ORIGINAL QUE FALLA. Para esta instalación hay que usar expresamente
+compose.compat.yml. La separación evita ocultar qué fallaba en el repositorio.
+
+11. INTERVENCIONES RECHAZADAS Y LÍMITES DE LA VALIDACIÓN
+
+La revisión automática de permisos rechazó tres acciones propuestas:
+- Transferir el primer archivo con el repositorio completo, porque incluía .env
+  y podía contener secretos. Se resolvió con un paquete sin .env ni muestra de logs.
+- Rotar el audit.log compartido del host y forzar su reapertura. Se sustituyó
+  por pruebas con archivos/contenedores aislados; no se movió ese log compartido.
+- Deshabilitar smbd/nmbd del host tras las pruebas. No se realizó; se mantuvo el
+  estado creado por el instalador y se documentaron servicios y puertos activos.
+
+No fue necesario aprobar de nuevo esas acciones para completar la instalación
+de validación y su análisis con las alternativas descritas.
+
+Límites pendientes:
+- No se ha realizado un pentest ni un escaneo actualizado completo de dependencias.
+- No hay prueba visual/E2E del navegador ni prueba de carga representativa.
+- No se ha validado HTTPS, proxy SSE, firewall o acceso de clientes SMB externos.
+- La prueba SMB fue aislada, no una configuración productiva del puerto 445.
+- No se han probado corrupción de disco real, fallos de hardware, escalado,
+  multiinstancia, todas las variantes de Samba ni todos los avisos de seguridad.
+- No se ha resuelto la deuda del código: los fallos confirmados permanecen porque
+  se respetó la instrucción de no modificarlo.
+
+PRIORIDAD SIGUIENTE
+Corregir identidad/deduplicación y parser, supervisión de ingesta, revocación de
+sesiones/streams, base vacía y consultas. Después actualizar el stack y sustituir
+la receta experimental por una receta mantenida, con tests y una guía de
+instalación completa y comprobada desde un host limpio.
