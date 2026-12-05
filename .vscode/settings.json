@@ -1,4 +1,0 @@
-{
-	"scss.lint.unknownAtRules": "ignore",
-	"rust-analyzer.linkedProjects": ["backend\\Cargo.toml"]
-}
