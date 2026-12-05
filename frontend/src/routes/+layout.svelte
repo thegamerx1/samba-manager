@@ -1,25 +1,21 @@
 <script lang="ts">
-	import '../app.scss';
-	import Loader from '$lib/Loader.svelte';
-	import '../app.postcss';
-	import { state, checkLogin } from '$lib/state';
-	import { onMount } from 'svelte';
+	import '../app.css';
 	import { goto } from '$app/navigation';
-	import { browser } from '$app/environment';
-	import {} from '$lib/translations';
+	import { page } from '$app/state';
+	import { setUnauthorizedHandler } from '#lib/api.ts';
+	import { i18n } from '#lib/i18n.svelte.ts';
+	import { session } from '#lib/session.svelte.ts';
 
-	$: {
-		if (!$state.needsLogin && $state.loggedIn && browser) {
-			goto('/dashboard');
-		}
-	}
+	let { children } = $props();
 
-	if (browser) {
-		onMount(() => {
-			checkLogin();
-		});
-	}
+	setUnauthorizedHandler(() => {
+		session.user = null;
+		if (page.url.pathname !== '/login') goto('/login');
+	});
+
+	$effect(() => {
+		document.documentElement.lang = i18n.locale;
+	});
 </script>
 
-<Loader />
-<slot />
+{@render children()}

@@ -1,0 +1,31 @@
+@import 'tailwindcss';
+
+@theme {
+	--color-surface: #0f1720;
+	--color-panel: #16212c;
+	--color-line: #253445;
+	--color-accent: #2dd4bf;
+}
+
+html,
+body {
+	background: var(--color-surface);
+	color: #e5edf5;
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}

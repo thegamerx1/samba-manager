@@ -1,2 +1,3 @@
-export const prerender = true;
-export const trailingSlash = 'always';
+// Single-page app: everything renders in the browser.
+export const ssr = false;
+export const prerender = false;

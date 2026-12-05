@@ -1,4 +1,0 @@
-{
-	"scss.lint.unknownAtRules": "ignore",
-	"svelte.lint.unknownAtRules": "ignore"
-}
