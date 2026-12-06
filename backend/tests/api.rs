@@ -90,6 +90,7 @@ async fn data_routes_require_login() {
     for uri in [
         "/api/events",
         "/api/facets",
+        "/api/histogram",
         "/api/status",
         "/api/events/stream",
         "/api/auth/me",
@@ -413,4 +414,82 @@ async fn stream_resumes_from_last_event_id() {
         paths.push(v["path"].as_str().unwrap().to_owned());
     }
     assert_eq!(paths, vec!["/srv/data/2", "/srv/data/3"]);
+}
+
+/// Numbers inside the flattened filters used to be rejected as strings.
+#[tokio::test]
+async fn time_filters_parse() {
+    let h = Harness::new().await;
+    let cookie = login(&h).await;
+    let (status, _, body) = send(&h, get("/api/events?from=1&to=2", Some(&cookie))).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    let (status, _, _) = send(&h, get("/api/events?from=abc", Some(&cookie))).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+}
+
+#[tokio::test]
+async fn histogram_counts_per_bucket() {
+    let h = Harness::new().await;
+    let cookie = login(&h).await;
+    let at = |t: &str, share: &str, result: &str| {
+        format!("2026-12-05T10:{t}Z [SMB AUDIT] alice|10.0.0.5|pc-01|{share}|unlinkat|{result}|/p")
+    };
+    insert(
+        &h,
+        &[
+            at("00:01", "data", "ok"),
+            at("00:59", "data", "fail (Permission denied)"),
+            at("01:30", "other", "ok"),
+            at("03:00", "data", "ok"),
+            at("05:00", "data", "ok"),
+        ],
+    )
+    .await;
+    // 10:00 to 10:04 UTC in one-minute buckets; 10:05 is outside.
+    let from = 1_796_464_800_000_000_i64;
+    let to = from + 4 * 60_000_000;
+    let uri = format!("/api/histogram?from={from}&to={to}&interval=60000000");
+    let (status, _, body) = send(&h, get(&uri, Some(&cookie))).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    assert_eq!(
+        body["buckets"],
+        json!([
+            {"t": from, "ok": 1, "fail": 1},
+            {"t": from + 60_000_000, "ok": 1, "fail": 0},
+            {"t": from + 180_000_000, "ok": 1, "fail": 0},
+        ])
+    );
+
+    // Filters apply.
+    let (_, _, body) = send(&h, get(&format!("{uri}&share=other"), Some(&cookie))).await;
+    assert_eq!(
+        body["buckets"],
+        json!([{"t": from + 60_000_000, "ok": 1, "fail": 0}])
+    );
+
+    // Buckets count from the origin; events before `from` are left out.
+    let uri2 = format!(
+        "/api/histogram?origin={from}&from={}&to={to}&interval=120000000",
+        from + 30_000_000
+    );
+    let (_, _, body) = send(&h, get(&uri2, Some(&cookie))).await;
+    assert_eq!(
+        body["buckets"],
+        json!([
+            {"t": from, "ok": 1, "fail": 1},
+            {"t": from + 120_000_000, "ok": 1, "fail": 0},
+        ])
+    );
+
+    // Bad requests.
+    for bad in [
+        format!("/api/histogram?from={from}&interval=60000000"),
+        format!("/api/histogram?from={to}&to={from}&interval=60000000"),
+        format!("/api/histogram?from={from}&to={to}&interval=1"),
+        format!("/api/histogram?from=0&to={to}&interval=1000000"),
+        format!("/api/histogram?origin={to}&from={from}&to={to}&interval=60000000"),
+    ] {
+        let (status, _, _) = send(&h, get(&bad, Some(&cookie))).await;
+        assert_eq!(status, StatusCode::BAD_REQUEST, "{bad}");
+    }
 }

@@ -12,6 +12,7 @@ use crate::parser::ParsedLine;
 pub const MAX_PAGE: u32 = 500;
 pub const DEFAULT_PAGE: u32 = 100;
 pub const MAX_FACET_VALUES: i64 = 1000;
+pub const MAX_BUCKETS: i64 = 1000;
 
 pub async fn open(path: &Path) -> Result<SqlitePool> {
     if let Some(dir) = path.parent() {
@@ -245,11 +246,34 @@ pub struct Filters {
     pub op: Option<String>,
     pub result: Option<ResultFilter>,
     /// Inclusive lower bound, microseconds since epoch.
+    #[serde(default, deserialize_with = "opt_i64")]
     pub from: Option<i64>,
     /// Exclusive upper bound, microseconds since epoch.
+    #[serde(default, deserialize_with = "opt_i64")]
     pub to: Option<i64>,
     /// Path substring, at least 3 characters.
     pub q: Option<String>,
+}
+
+/// `#[serde(flatten)]` hands query values over as strings, so numbers inside
+/// `Filters` have to be parsed by hand.
+fn opt_i64<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Option<i64>, D::Error> {
+    #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum NumOrStr {
+        Num(i64),
+        Str(String),
+    }
+    match Option::<NumOrStr>::deserialize(d)? {
+        None => Ok(None),
+        Some(NumOrStr::Num(n)) => Ok(Some(n)),
+        Some(NumOrStr::Str(s)) if s.trim().is_empty() => Ok(None),
+        Some(NumOrStr::Str(s)) => s
+            .trim()
+            .parse()
+            .map(Some)
+            .map_err(|_| serde::de::Error::custom(format!("not a number: {s:?}"))),
+    }
 }
 
 impl Filters {
@@ -391,6 +415,40 @@ pub async fn latest_event_id(pool: &SqlitePool) -> Result<i64> {
             .fetch_one(pool)
             .await?,
     )
+}
+
+#[derive(Debug, Serialize, PartialEq, Eq)]
+pub struct Bucket {
+    /// Bucket start, microseconds since epoch.
+    pub t: i64,
+    pub ok: i64,
+    pub fail: i64,
+}
+
+/// Event counts per `interval` counted from `origin`, split by result.
+/// `origin` must not be after `f.from`. Empty buckets are left out.
+pub async fn histogram(
+    pool: &SqlitePool,
+    f: &Filters,
+    origin: i64,
+    interval: i64,
+) -> Result<Vec<Bucket>> {
+    let mut qb = QueryBuilder::<Sqlite>::new("SELECT (ts_us - ");
+    qb.push_bind(origin)
+        .push(") / ")
+        .push_bind(interval)
+        .push(" AS b, SUM(success), COUNT(*) - SUM(success) FROM events");
+    f.push_where(&mut qb);
+    qb.push(" GROUP BY b ORDER BY b");
+    let rows: Vec<(i64, i64, i64)> = qb.build_query_as().fetch_all(pool).await?;
+    Ok(rows
+        .into_iter()
+        .map(|(b, ok, fail)| Bucket {
+            t: origin + b * interval,
+            ok,
+            fail,
+        })
+        .collect())
 }
 
 #[derive(Debug, Serialize, Default)]

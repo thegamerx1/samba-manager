@@ -29,6 +29,13 @@ export interface Facets {
 	oldest_ts_us: number | null;
 }
 
+export interface Bucket {
+	/** Bucket start, microseconds since epoch. */
+	t: number;
+	ok: number;
+	fail: number;
+}
+
 export interface IngestStatus {
 	state: 'starting' | 'following' | 'waiting' | 'error';
 	message: string | null;
@@ -97,6 +104,8 @@ export const api = {
 	me: () => request<{ username: string }>('/api/auth/me'),
 	events: (params: URLSearchParams, signal?: AbortSignal) =>
 		request<Page>(`/api/events?${params}`, { signal }),
+	histogram: (params: URLSearchParams, signal?: AbortSignal) =>
+		request<{ buckets: Bucket[] }>(`/api/histogram?${params}`, { signal }),
 	facets: () => request<Facets>('/api/facets'),
 	status: () => request<Status>('/api/status')
 };

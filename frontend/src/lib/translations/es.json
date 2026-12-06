@@ -50,5 +50,12 @@
 	"extra": "Argumentos",
 	"failReason": "Error",
 	"eventId": "ID del evento",
-	"timezone": "Horas en {tz}"
+	"timezone": "Horas en {tz}",
+	"timeline": "Eventos en el tiempo",
+	"eventsInRange": "{n} eventos",
+	"barSize": "Cada barra: {size}",
+	"zoomHint": "Arrastra sobre las barras para ampliar",
+	"allTime": "Ver todo el historial",
+	"showTable": "Ver como tabla",
+	"timelineError": "No se ha podido cargar la línea de tiempo: {message}"
 }

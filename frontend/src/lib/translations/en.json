@@ -50,5 +50,12 @@
 	"extra": "Arguments",
 	"failReason": "Error",
 	"eventId": "Event ID",
-	"timezone": "Times shown in {tz}"
+	"timezone": "Times shown in {tz}",
+	"timeline": "Events over time",
+	"eventsInRange": "{n} events",
+	"barSize": "Each bar: {size}",
+	"zoomHint": "Drag across the bars to zoom in",
+	"allTime": "Show all time",
+	"showTable": "Show as table",
+	"timelineError": "Could not load the timeline: {message}"
 }

@@ -89,6 +89,7 @@ pub fn router(state: AppState) -> Router {
         .route("/auth/me", get(me))
         .route("/events", get(list_events))
         .route("/events/stream", get(stream))
+        .route("/histogram", get(histogram))
         .route("/facets", get(facets))
         .route("/status", get(status))
         .fallback(|| async { (StatusCode::NOT_FOUND, Json(json!({ "error": "not_found" }))) })
@@ -215,6 +216,43 @@ async fn list_events(
     Ok(Json(
         store::list_events(&app.pool, &filters, q.before_id, limit).await?,
     ))
+}
+
+#[derive(Deserialize)]
+struct HistogramQuery {
+    #[serde(flatten)]
+    filters: Filters,
+    /// Bucket width in microseconds.
+    interval: i64,
+    /// Where buckets start counting, at or before `from`, so they can line
+    /// up with round local times. Defaults to `from`.
+    origin: Option<i64>,
+}
+
+async fn histogram(
+    State(app): State<AppState>,
+    _s: Session,
+    query: Result<Query<HistogramQuery>, axum::extract::rejection::QueryRejection>,
+) -> Result<Json<serde_json::Value>, ApiError> {
+    let Query(q) = query.map_err(|e| ApiError::BadRequest(e.body_text()))?;
+    let filters = checked(q.filters)?;
+    let (Some(from), Some(to)) = (filters.from, filters.to) else {
+        return Err(ApiError::BadRequest("from and to are required".into()));
+    };
+    let origin = q.origin.unwrap_or(from);
+    if q.interval < 1_000_000 || to <= from || origin > from {
+        return Err(ApiError::BadRequest(
+            "interval must be at least 1 second, to after from, and origin not after from".into(),
+        ));
+    }
+    if (to - origin + q.interval - 1) / q.interval > store::MAX_BUCKETS {
+        return Err(ApiError::BadRequest(format!(
+            "at most {} buckets",
+            store::MAX_BUCKETS
+        )));
+    }
+    let buckets = store::histogram(&app.pool, &filters, origin, q.interval).await?;
+    Ok(Json(json!({ "buckets": buckets })))
 }
 
 async fn facets(State(app): State<AppState>, _s: Session) -> Result<Json<store::Facets>, ApiError> {

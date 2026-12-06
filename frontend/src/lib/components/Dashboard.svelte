@@ -10,6 +10,7 @@
 	import EventDetail from './EventDetail.svelte';
 	import EventTable from './EventTable.svelte';
 	import FilterBar from './FilterBar.svelte';
+	import Histogram from './Histogram.svelte';
 	import LanguagePicker from './LanguagePicker.svelte';
 
 	const filters = $derived(filtersFromUrl(page.url.searchParams));
@@ -28,6 +29,7 @@
 	let facets = $state<Facets>({ share: [], user: [], client_ip: [], client_name: [], op: [], oldest_ts_us: null });
 	let status = $state<Status | null>(null);
 	let selected = $state<AuditEvent | null>(null);
+	let histogram = $state<ReturnType<typeof Histogram>>();
 
 	// Each (re)load gets a generation; late responses from older ones are ignored.
 	let generation = 0;
@@ -81,6 +83,7 @@
 			if (gen !== generation) return;
 			const e = JSON.parse((m as MessageEvent).data) as AuditEvent;
 			addFacets(e);
+			histogram?.add(e);
 			if (paused) {
 				pending = mergeEvents(pending, [e]).items;
 			} else {
@@ -88,7 +91,11 @@
 			}
 		});
 		// The server could not replay everything we missed: reload.
-		es.addEventListener('reset', () => gen === generation && start(query));
+		es.addEventListener('reset', () => {
+			if (gen !== generation) return;
+			start(query);
+			histogram?.reload();
+		});
 		es.addEventListener('logout', () => {
 			es.close();
 			session.user = null;
@@ -229,6 +236,13 @@
 		{/if}
 
 		<FilterBar {filters} {facets} onchange={applyFilters} />
+
+		<Histogram
+			bind:this={histogram}
+			{filters}
+			oldest={facets.oldest_ts_us}
+			onrange={(from, to) => applyFilters({ ...filters, from, to })}
+		/>
 
 		<div class="flex flex-wrap items-center gap-3 text-sm">
 			<span role="status" class="flex items-center gap-2">

@@ -50,5 +50,12 @@
 	"extra": "Argumentuak",
 	"failReason": "Errorea",
 	"eventId": "Gertaeraren IDa",
-	"timezone": "Orduak {tz} orduan"
+	"timezone": "Orduak {tz} orduan",
+	"timeline": "Gertaerak denboran zehar",
+	"eventsInRange": "{n} gertaera",
+	"barSize": "Barra bakoitza: {size}",
+	"zoomHint": "Arrastatu barren gainean handitzeko",
+	"allTime": "Ikusi historia osoa",
+	"showTable": "Ikusi taula gisa",
+	"timelineError": "Ezin izan da denbora-lerroa kargatu: {message}"
 }
