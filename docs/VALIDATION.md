@@ -24,8 +24,10 @@ References are to the findings in `docs/audits/`.
 | 10 | Burst: 3000 files in one SMB session | 6009 lines, all stored, 0 journald drops |
 | 11 | Restore from backup (docs procedure) | backup 6100 events, live 6108; after restore 6108 (newer lines replayed from the log) |
 | 12 | Browser (headless Chromium) | dashboard, filters from URL, detail dialog, live update without reload, Spanish login; no CSP or console errors |
+| 12b | Timeline chart (2026-12-06, upgrade install) | real smbclient traffic from 3 users on 2 shares: bars match `/api/histogram`, live events raise the counts without reload (200 to 326), drag and keyboard (End, Enter) zoom set From/Until, "Show all time" clears them, Spanish labels and dates; no page errors |
+| 12c | Time filters (`from`, `to`) | were rejected with 400 before; now parsed, with an integration test |
 | 13 | Hardening | `systemd-analyze security`: 1.3 OK; runs as dynamic user with group `adm`; config 0600 root |
 
-Automated: 44 Rust tests (parser on 893 real lines, follower, API, SSE, maintenance), 7 vitest tests, `svelte-check` 0 errors 0 warnings, clippy `-D warnings` clean.
+Automated: 46 Rust tests (parser on 893 real lines, follower, API, SSE, maintenance), 13 vitest tests, `svelte-check` 0 errors 0 warnings, clippy `-D warnings` clean.
 
-Not covered: HTTPS through a real reverse proxy, Windows clients (only smbclient), load beyond 6000 events, disk-full behaviour.
+Not covered: timeline bars across a daylight-saving change (day bars are 24 h, so they shift by an hour after the change), HTTPS through a real reverse proxy, Windows clients (only smbclient), load beyond 6000 events, disk-full behaviour.
